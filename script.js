@@ -101,11 +101,6 @@ function initFolderIntro(onComplete) {
     clearAllTimers();
     hasOpened = false;
 
-    if (prefersReduced) {
-      finishIntro();
-      return;
-    }
-
     intro.removeAttribute("aria-hidden");
     intro.classList.remove("is-opening", "is-revealing", "is-done");
     document.body.classList.add("intro-active");
@@ -416,7 +411,7 @@ function initProfileVideo() {
   if (!ctx) return;
 
   let animId = null;
-  let isPausedByUser = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let isPausedByUser = false;
 
   const updateToggleUI = () => {
     if (!toggleBtn) return;
@@ -510,11 +505,6 @@ function initTypewriter() {
     "plataformas y páginas web Full Stack.",
     "automatizaciones con Inteligencia Artificial."
   ];
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    target.textContent = phrases[0];
-    return { restart: () => {} };
-  }
 
   let phraseIdx = 0;
   let charIdx = 0;
@@ -758,7 +748,7 @@ function initProjectFilter() {
    ========================================================================== */
 function initMatchClock() {
   const clockEl = document.getElementById("matchClock");
-  if (!clockEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!clockEl) return;
 
   let seconds = 64 * 60 + 12;
   setInterval(() => {
@@ -772,7 +762,7 @@ function initMatchClock() {
 
 function initSportsMicroUpdates() {
   const ticker = document.getElementById("tickerContent");
-  if (!ticker || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!ticker) return;
 
   const messages = [
     "Jornada 7 • Min 64' • Marcador Futea Score",
