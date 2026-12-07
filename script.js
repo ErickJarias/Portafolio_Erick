@@ -5,14 +5,14 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const folderIntroCtrl = initFolderIntro();
+  const typewriterCtrl = initTypewriter();
+  const folderIntroCtrl = initFolderIntro(() => typewriterCtrl?.restart());
   initThemeToggle();
   initBlueprintGridSpotlight();
   initNavigation();
   initScrollSpy();
   initCommandPalette(folderIntroCtrl);
   initProfileVideo();
-  initTypewriter();
   initSpotlightGlow();
   initScrollAnimations();
   initToolRings();
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ==========================================================================
    1. Intro Cinemática 3D: Mano + Carpeta que se abre y revela el contenido real
    ========================================================================== */
-function initFolderIntro() {
+function initFolderIntro(onComplete) {
   const intro = document.getElementById("folderIntro");
   const assembly = document.getElementById("folderAssembly");
   const skipBtn = document.getElementById("skipIntroBtn");
@@ -65,6 +65,7 @@ function initFolderIntro() {
     intro.classList.add("is-done");
     intro.setAttribute("aria-hidden", "true");
     document.body.classList.remove("intro-active");
+    if (typeof onComplete === "function") onComplete();
   };
 
   const triggerOpenSequence = () => {
@@ -500,22 +501,25 @@ function initProfileVideo() {
    ========================================================================== */
 function initTypewriter() {
   const target = document.getElementById("typewriterText");
-  if (!target) return;
+  if (!target) return { restart: () => {} };
 
   const phrases = [
-    "soluciones Sports Tech en tiempo real.",
-    "pipelines de Analítica & Growth Marketing.",
-    "plataformas web Full Stack e IA."
+    "soluciones tecnológicas para el fútbol.",
+    "marcadores y estadísticas en tiempo real.",
+    "análisis de datos & Growth Marketing.",
+    "plataformas y páginas web Full Stack.",
+    "automatizaciones con Inteligencia Artificial."
   ];
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     target.textContent = phrases[0];
-    return;
+    return { restart: () => {} };
   }
 
   let phraseIdx = 0;
   let charIdx = 0;
   let deleting = false;
+  let timerId = null;
 
   const step = () => {
     const current = phrases[phraseIdx];
@@ -524,24 +528,34 @@ function initTypewriter() {
       target.textContent = current.slice(0, charIdx);
       if (charIdx === current.length) {
         deleting = true;
-        setTimeout(step, 2000);
+        timerId = setTimeout(step, 1850);
         return;
       }
-      setTimeout(step, 52);
+      timerId = setTimeout(step, 54);
     } else {
       charIdx--;
       target.textContent = current.slice(0, charIdx);
       if (charIdx === 0) {
         deleting = false;
         phraseIdx = (phraseIdx + 1) % phrases.length;
-        setTimeout(step, 340);
+        timerId = setTimeout(step, 300);
         return;
       }
-      setTimeout(step, 26);
+      timerId = setTimeout(step, 26);
     }
   };
 
-  step();
+  const restart = () => {
+    if (timerId) clearTimeout(timerId);
+    phraseIdx = 0;
+    charIdx = 0;
+    deleting = false;
+    target.textContent = "";
+    timerId = setTimeout(step, 180);
+  };
+
+  restart();
+  return { restart };
 }
 
 /* ==========================================================================
