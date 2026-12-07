@@ -1,20 +1,25 @@
 /**
- * PORTAFOLIO ERICK ARIAS - JAVASCRIPT PRINCIPAL
- * Optimizaciones UI/UX: Scroll Spy dinámico con IntersectionObserver,
- * Typewriter, Spotlight Glow, Count-Up con decimales, Fallback de imágenes y Video Hero.
+ * PORTAFOLIO 2027 — ERICK ARIAS
+ * Interactividad: Intro 3D (Mano + Carpeta que se abre), Paleta de Comandos <dialog> ⌘K,
+ * Cuadrícula reactiva, Anillos SVG, Línea de contacto SVG, Chroma Avatar y Widgets en vivo.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const folderIntroCtrl = initFolderIntro();
   initThemeToggle();
+  initBlueprintGridSpotlight();
   initNavigation();
   initScrollSpy();
+  initCommandPalette(folderIntroCtrl);
   initProfileVideo();
   initTypewriter();
   initSpotlightGlow();
-  initCountUp();
   initScrollAnimations();
+  initToolRings();
+  initContactRibbon();
+  initCopyEmail();
+  initCountUp();
   initProjectFilter();
-  initProjectImageFallbacks();
   initMatchClock();
   initSportsMicroUpdates();
   initChartAnimation();
@@ -24,7 +29,225 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ==========================================================================
-   1. Navegación Móvil y Navbar con Scroll
+   1. Intro Cinemática 3D: Mano + Carpeta que se abre y revela el contenido real
+   ========================================================================== */
+function initFolderIntro() {
+  const intro = document.getElementById("folderIntro");
+  const assembly = document.getElementById("folderAssembly");
+  const skipBtn = document.getElementById("skipIntroBtn");
+  const progressFill = document.getElementById("introProgressFill");
+  const percentEl = document.getElementById("introPercent");
+  const hintEl = document.getElementById("folderOpenHint");
+  const replayHeroBtn = document.getElementById("replayIntroHeroBtn");
+  const replayFooterBtn = document.getElementById("replayIntroFooterBtn");
+
+  if (!intro || !assembly) {
+    document.body.classList.remove("intro-active");
+    return { replay: () => {} };
+  }
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
+  let progressRaf = null;
+  let hasOpened = false;
+
+  const clearAllTimers = () => {
+    timers.forEach((id) => clearTimeout(id));
+    timers = [];
+    if (progressRaf) {
+      cancelAnimationFrame(progressRaf);
+      progressRaf = null;
+    }
+  };
+
+  const finishIntro = () => {
+    clearAllTimers();
+    intro.classList.add("is-done");
+    intro.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("intro-active");
+  };
+
+  const triggerOpenSequence = () => {
+    if (hasOpened) return;
+    hasOpened = true;
+    clearAllTimers();
+
+    if (progressFill) progressFill.style.width = "100%";
+    if (percentEl) percentEl.textContent = "100%";
+    if (hintEl) {
+      hintEl.innerHTML = '<span class="hint-dot"></span> Desplegando portafolio...';
+    }
+
+    // Fase 1: Mano se retira y tapa frontal se abre hacia adelante en 3D
+    intro.classList.add("is-opening");
+
+    // Fase 2: Hoja real interior emerge y se expande hacia el Hero
+    timers.push(
+      setTimeout(() => {
+        intro.classList.add("is-revealing");
+      }, 760)
+    );
+
+    // Fase 3: Desvanece cortina e inicia experiencia interactiva
+    timers.push(
+      setTimeout(() => {
+        finishIntro();
+      }, 1320)
+    );
+  };
+
+  const runIntro = () => {
+    clearAllTimers();
+    hasOpened = false;
+
+    if (prefersReduced) {
+      finishIntro();
+      return;
+    }
+
+    intro.removeAttribute("aria-hidden");
+    intro.classList.remove("is-opening", "is-revealing", "is-done");
+    document.body.classList.add("intro-active");
+
+    if (progressFill) progressFill.style.width = "0%";
+    if (percentEl) percentEl.textContent = "00%";
+    if (hintEl) {
+      hintEl.innerHTML = '<span class="hint-dot"></span> Clic para abrir o espera...';
+    }
+
+    const duration = 1250;
+    const startTime = performance.now();
+
+    const tickProgress = (now) => {
+      if (hasOpened) return;
+      const elapsed = now - startTime;
+      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (percentEl) percentEl.textContent = `${String(pct).padStart(2, "0")}%`;
+
+      if (pct < 100) {
+        progressRaf = requestAnimationFrame(tickProgress);
+      } else {
+        triggerOpenSequence();
+      }
+    };
+
+    progressRaf = requestAnimationFrame(tickProgress);
+  };
+
+  // Inclinación 3D sutil con el cursor mientras la carpeta está cerrada
+  intro.addEventListener("pointermove", (e) => {
+    if (hasOpened || prefersReduced) return;
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    assembly.style.transform = `rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 4).toFixed(2)}deg)`;
+  });
+
+  // Abrir al instante al hacer clic o presionar Enter/Espacio en la carpeta
+  assembly.addEventListener("click", () => {
+    assembly.style.transform = "";
+    triggerOpenSequence();
+  });
+
+  assembly.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      assembly.style.transform = "";
+      triggerOpenSequence();
+    }
+  });
+
+  skipBtn?.addEventListener("click", finishIntro);
+
+  const replay = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    assembly.style.transform = "";
+    runIntro();
+  };
+
+  replayHeroBtn?.addEventListener("click", replay);
+  replayFooterBtn?.addEventListener("click", replay);
+
+  runIntro();
+  return { replay };
+}
+
+/* ==========================================================================
+   2. Tema Dual 2027 (Dark Carbon por defecto + Modo Claro Editorial)
+   ========================================================================== */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById("themeToggleBtn");
+  const html = document.documentElement;
+  const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+
+  const applyTheme = (theme, persist = false) => {
+    if (theme === "light") {
+      html.setAttribute("data-theme", "light");
+      if (metaColorScheme) metaColorScheme.setAttribute("content", "light");
+      toggleBtn?.setAttribute("aria-label", "Cambiar a modo oscuro");
+      toggleBtn?.setAttribute("title", "Cambiar a modo oscuro");
+    } else {
+      html.removeAttribute("data-theme");
+      if (metaColorScheme) metaColorScheme.setAttribute("content", "dark");
+      toggleBtn?.setAttribute("aria-label", "Cambiar a modo claro");
+      toggleBtn?.setAttribute("title", "Cambiar a modo claro");
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("theme-2027", theme);
+      } catch (e) {}
+    }
+  };
+
+  let initial = "dark";
+  try {
+    if (localStorage.getItem("theme-2027") === "light") initial = "light";
+  } catch (e) {}
+  applyTheme(initial, false);
+
+  toggleBtn?.addEventListener("click", () => {
+    const isLight = html.getAttribute("data-theme") === "light";
+    applyTheme(isLight ? "dark" : "light", true);
+  });
+
+  // Sincronización entre pestañas
+  window.addEventListener("storage", (e) => {
+    if (e.key === "theme-2027") {
+      applyTheme(e.newValue === "light" ? "light" : "dark", false);
+    }
+  });
+}
+
+/* ==========================================================================
+   3. Cuadrícula Arquitectónica Reactiva al Cursor
+   ========================================================================== */
+function initBlueprintGridSpotlight() {
+  const glow = document.getElementById("gridCursorGlow");
+  if (!glow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let rafPending = false;
+  let lastX = window.innerWidth * 0.5;
+  let lastY = window.innerHeight * 0.3;
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        glow.style.setProperty("--mouse-x", `${lastX}px`);
+        glow.style.setProperty("--mouse-y", `${lastY}px`);
+        rafPending = false;
+      });
+    },
+    { passive: true }
+  );
+}
+
+/* ==========================================================================
+   4. Navegación Flotante y Menú Móvil
    ========================================================================== */
 function initNavigation() {
   const hamburger = document.getElementById("hamburgerBtn");
@@ -34,8 +257,8 @@ function initNavigation() {
 
   if (hamburger && navMenu) {
     hamburger.addEventListener("click", () => {
-      const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
-      hamburger.setAttribute("aria-expanded", !isExpanded);
+      const expanded = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-expanded", String(!expanded));
       navMenu.classList.toggle("open");
     });
 
@@ -47,577 +270,535 @@ function initNavigation() {
     });
   }
 
-  // Sombra y fondo al hacer scroll
-  const handleScroll = () => {
-    if (window.scrollY > 30) {
-      navbar?.classList.add("scrolled");
-    } else {
-      navbar?.classList.remove("scrolled");
-    }
+  const onScroll = () => {
+    if (!navbar) return;
+    navbar.classList.toggle("scrolled", window.scrollY > 24);
   };
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 /* ==========================================================================
-   2. Scroll Spy con IntersectionObserver (Línea verde esmeralda indicadora)
+   5. Scroll Spy Dinámico para Píldora Activa
    ========================================================================== */
 function initScrollSpy() {
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-link:not(.btn-nav-contact)");
-
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
   if (!sections.length || !navLinks.length) return;
 
-  // Mapa de id a navLink
-  const linkMap = {};
-  navLinks.forEach((link) => {
-    const href = link.getAttribute("href");
-    if (href && href.startsWith("#")) {
-      const id = href.substring(1);
-      linkMap[id] = link;
+  const setActive = (id) => {
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("active", isMatch);
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+/* ==========================================================================
+   6. Paleta de Comandos Nativa (<dialog> ⌘K según Modern Web Guidance)
+   ========================================================================== */
+function initCommandPalette(folderIntroCtrl) {
+  const dialog = document.getElementById("cmdPalette");
+  const openBtn = document.getElementById("cmdOpenBtn");
+  const searchInput = document.getElementById("cmdSearchInput");
+  const items = Array.from(document.querySelectorAll(".cmd-item"));
+
+  if (!dialog) return;
+
+  const openPalette = () => {
+    if (dialog.open) return;
+    if (searchInput) searchInput.value = "";
+    items.forEach((item) => item.classList.remove("is-hidden"));
+    dialog.showModal();
+  };
+
+  openBtn?.addEventListener("click", openPalette);
+
+  // Atajo Ctrl+K / Cmd+K
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (dialog.open) {
+        dialog.close();
+      } else {
+        openPalette();
+      }
     }
   });
 
-  const setActiveLink = (id) => {
-    navLinks.forEach((link) => link.classList.remove("active"));
-    if (linkMap[id]) {
-      linkMap[id].classList.add("active");
+  // Fallback light-dismiss cuando el navegador no soporta closedby="any"
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+    });
+  }
+
+  // Filtrado en vivo
+  searchInput?.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    items.forEach((item) => {
+      const text = `${item.textContent} ${item.dataset.keywords || ""}`.toLowerCase();
+      item.classList.toggle("is-hidden", Boolean(q) && !text.includes(q));
+    });
+  });
+
+  searchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const firstVisible = items.find((item) => !item.classList.contains("is-hidden"));
+      if (firstVisible) {
+        e.preventDefault();
+        firstVisible.click();
+      }
     }
-  };
+  });
 
-  // Usar IntersectionObserver con rootMargin para centrar la zona de lectura activa
-  const observerOptions = {
-    root: null,
-    rootMargin: "-20% 0px -60% 0px",
-    threshold: 0,
-  };
+  // Ejecutar comando seleccionado
+  items.forEach((item) => {
+    item.addEventListener("click", () => {
+      const cmd = item.dataset.cmd || "";
+      dialog.close();
 
-  let activeSectionId = null;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        activeSectionId = entry.target.id;
-        setActiveLink(activeSectionId);
+      if (cmd.startsWith("nav:")) {
+        const target = document.querySelector(cmd.slice(4));
+        target?.scrollIntoView({ behavior: "smooth" });
+      } else if (cmd === "action:replay-intro") {
+        folderIntroCtrl?.replay();
+      } else if (cmd === "action:toggle-theme") {
+        document.getElementById("themeToggleBtn")?.click();
+      } else if (cmd === "action:copy-email") {
+        document.getElementById("copyEmailBtn")?.click();
+      } else if (cmd.startsWith("link:")) {
+        window.open(cmd.slice(5), "_blank", "noopener,noreferrer");
       }
     });
-  }, observerOptions);
+  });
 
-  sections.forEach((section) => observer.observe(section));
-
-  // Fallback complementario en scroll por si se llega al final o inicio absoluto
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.scrollY < 100) {
-        setActiveLink("home");
-      } else if (
-        window.innerHeight + Math.round(window.scrollY) >=
-        document.body.offsetHeight - 50
-      ) {
-        // Cerca del footer, activar contacto
-        const contactLink = document.querySelector('.nav-link[href="#contact"]');
-        if (contactLink) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          contactLink.classList.add("active");
-        }
-      }
-    },
-    { passive: true }
-  );
+  // Limpiar returnValue en cierre
+  dialog.addEventListener("close", () => {
+    dialog.returnValue = "";
+  });
 }
 
 /* ==========================================================================
-   3. Video con Chroma Key en Tiempo Real (<canvas> + Despill suave)
+   7. Avatar Chroma-Key en Tiempo Real con Control de Pausa (WCAG)
    ========================================================================== */
 function initProfileVideo() {
   const video = document.getElementById("profileMedia");
   const canvas = document.getElementById("chromaCanvas");
   const fallbackImg = document.getElementById("heroFallbackImg");
+  const toggleBtn = document.getElementById("toggleAvatarBtn");
 
-  if (!video) return;
-
-  // Si no hay soporte para canvas 2d, mostrar fallback
-  if (!canvas || !canvas.getContext) {
-    if (fallbackImg) fallbackImg.style.display = "block";
-    return;
-  }
-
+  if (!video || !canvas) return;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return;
 
-  video.muted = true;
-  video.playsInline = true;
+  let animId = null;
+  let isPausedByUser = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let isRendering = false;
-  let animFrameId = null;
-
-  // Ajustar dimensiones internas del canvas
-  const setupDimensions = () => {
-    const w = video.videoWidth || 440;
-    const h = video.videoHeight || 550;
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-  };
-
-  // Render loop de Chroma Key
-  function processFrame() {
-    if (video.paused || video.ended || document.hidden) {
-      isRendering = false;
-      return;
-    }
-
-    setupDimensions();
-    const width = canvas.width;
-    const height = canvas.height;
-
-    // 1. Dibujar fotograma actual
-    ctx.drawImage(video, 0, 0, width, height);
-
-    // 2. Extraer datos RGBA
-    const frame = ctx.getImageData(0, 0, width, height);
-    const data = frame.data;
-    const totalPixels = data.length;
-
-    // 3. Algoritmo de Chroma Key con Despill y Antialiasing
-    for (let i = 0; i < totalPixels; i += 4) {
-      const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
-
-      const maxRB = r > b ? r : b;
-      const greenDiff = g - maxRB;
-
-      // Pantalla verde pura -> Transparente total
-      if (greenDiff > 32 && g > 75) {
-        data[i + 3] = 0;
-      }
-      // Borde de transición suave (antialiasing)
-      else if (greenDiff > 10 && g > 60) {
-        const factor = 1 - (greenDiff - 10) / 22;
-        data[i + 3] = Math.max(0, Math.min(255, Math.round(factor * 255)));
-        // Despill en borde: atenuar el reflejo verde
-        data[i + 1] = maxRB;
-      }
-      // Píxel de silueta: si hay tinte verde residual en cabello/ropa, neutralizar
-      else if (greenDiff > 0 && g > 95) {
-        data[i + 1] = Math.round(maxRB + greenDiff * 0.25);
-      }
-    }
-
-    // 4. Volcar fotograma procesado sin fondo verde
-    ctx.putImageData(frame, 0, 0);
-
-    // Bucle continuo sincronizado
-    if ("requestVideoFrameCallback" in video) {
-      video.requestVideoFrameCallback(processFrame);
+  const updateToggleUI = () => {
+    if (!toggleBtn) return;
+    if (isPausedByUser) {
+      toggleBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
+      toggleBtn.setAttribute("aria-label", "Reanudar animación del avatar");
+      toggleBtn.setAttribute("title", "Reanudar movimiento");
     } else {
-      animFrameId = requestAnimationFrame(processFrame);
-    }
-  }
-
-  const startLoop = () => {
-    if (!isRendering) {
-      isRendering = true;
-      processFrame();
+      toggleBtn.innerHTML = '<i class="fas fa-pause" aria-hidden="true"></i>';
+      toggleBtn.setAttribute("aria-label", "Pausar animación del avatar");
+      toggleBtn.setAttribute("title", "Pausar movimiento");
     }
   };
 
-  video.addEventListener("play", startLoop);
-  video.addEventListener("loadedmetadata", setupDimensions);
+  const renderFrame = () => {
+    if (isPausedByUser || video.paused || video.ended) return;
 
-  // Intentar reproducir el video
-  const playPromise = video.play();
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      const resume = () => {
-        video.play().then(startLoop).catch(() => {});
-        window.removeEventListener("click", resume);
-        window.removeEventListener("scroll", resume);
-        window.removeEventListener("touchstart", resume);
-      };
-      window.addEventListener("click", resume, { once: true });
-      window.addEventListener("scroll", resume, { once: true, passive: true });
-      window.addEventListener("touchstart", resume, { once: true, passive: true });
+    if (video.readyState >= 2 && video.videoWidth > 0) {
+      if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+      }
+
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = frame.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const maxRB = r > b ? r : b;
+        const greenDiff = g - maxRB;
+
+        if (greenDiff > 32 && g > 75) {
+          data[i + 3] = 0;
+        } else if (greenDiff > 12 && g > 60) {
+          const factor = (greenDiff - 12) / 20;
+          data[i + 3] = Math.round((1 - factor) * 255);
+          data[i + 1] = Math.min(g, Math.round(r * 0.78 + b * 0.22));
+        } else if (g > r && g > b) {
+          data[i + 1] = Math.round((r + b) * 0.5);
+        }
+      }
+
+      ctx.putImageData(frame, 0, 0);
+      canvas.classList.add("is-ready");
+      fallbackImg?.classList.add("is-hidden");
+    }
+
+    animId = requestAnimationFrame(renderFrame);
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    isPausedByUser = !isPausedByUser;
+    updateToggleUI();
+    if (isPausedByUser) {
+      video.pause();
+      if (animId) cancelAnimationFrame(animId);
+    } else {
+      video.play().then(() => {
+        animId = requestAnimationFrame(renderFrame);
+      }).catch(() => {});
+    }
+  });
+
+  updateToggleUI();
+
+  if (!isPausedByUser) {
+    video.addEventListener("playing", () => {
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(renderFrame);
+    });
+    video.play().catch(() => {
+      // Mantiene fallbackImg visible si autoplay está bloqueado
     });
   }
-
-  // Clic en canvas alterna reproducción/pausa
-  canvas.addEventListener("click", () => {
-    if (video.paused) {
-      video.play().then(startLoop).catch(() => {});
-    } else {
-      video.pause();
-    }
-  });
-
-  // Pausar procesamiento si la pestaña pasa a segundo plano
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !video.paused) {
-      startLoop();
-    }
-  });
 }
 
 /* ==========================================================================
-   4. Efecto Mecanografiado Dinámico (Typewriter Effect)
+   8. Subtítulo Typewriter Dinámico
    ========================================================================== */
 function initTypewriter() {
-  const el = document.getElementById("typewriterText");
-  if (!el) return;
+  const target = document.getElementById("typewriterText");
+  if (!target) return;
 
   const phrases = [
-    "soluciones tecnológicas para el fútbol y torneos.",
-    "dashboards y analítica en Growth Marketing.",
-    "plataformas web Full Stack con React y Node.js.",
-    "ecosistemas digitales de alto impacto."
+    "soluciones Sports Tech en tiempo real.",
+    "pipelines de Analítica & Growth Marketing.",
+    "plataformas web Full Stack e IA."
   ];
 
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 65;
-
-  function type() {
-    const currentPhrase = phrases[phraseIndex];
-
-    if (isDeleting) {
-      el.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 30;
-    } else {
-      el.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 65;
-    }
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      isDeleting = true;
-      typingSpeed = 1900;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      typingSpeed = 400;
-    }
-
-    setTimeout(type, typingSpeed);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    target.textContent = phrases[0];
+    return;
   }
 
-  type();
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  const step = () => {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      charIdx++;
+      target.textContent = current.slice(0, charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(step, 2000);
+        return;
+      }
+      setTimeout(step, 52);
+    } else {
+      charIdx--;
+      target.textContent = current.slice(0, charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        setTimeout(step, 340);
+        return;
+      }
+      setTimeout(step, 26);
+    }
+  };
+
+  step();
 }
 
 /* ==========================================================================
-   5. Efecto Spotlight (Iluminación interactiva con el cursor)
+   9. Spotlight Hover en Tarjetas
    ========================================================================== */
 function initSpotlightGlow() {
   const cards = document.querySelectorAll(".spotlight-card");
-  if (!cards.length) return;
-
   cards.forEach((card) => {
-    card.addEventListener(
-      "mousemove",
-      (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mouse-x", `${x}px`);
-        card.style.setProperty("--mouse-y", `${y}px`);
-      },
-      { passive: true }
-    );
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+    });
   });
 }
 
 /* ==========================================================================
-   6. Contadores Numéricos Animados con Decimales Limpios (Count-Up)
+   10. Stagger Reveal al Hacer Scroll
    ========================================================================== */
-function initCountUp() {
-  const counters = document.querySelectorAll(".count-up");
-  if (!counters.length) return;
+function initScrollAnimations() {
+  const els = document.querySelectorAll(".reveal");
+  if (!els.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const siblings = Array.from(entry.target.parentElement?.children || []).filter((child) =>
+          child.classList.contains("reveal")
+        );
+        const index = siblings.indexOf(entry.target);
+        if (index > 0) {
+          entry.target.style.transitionDelay = `${Math.min(index * 80, 360)}ms`;
+        }
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  els.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   11. Anillos Circulares de Tech Stack (Inspirados en Imagen 2)
+   ========================================================================== */
+function initToolRings() {
+  const cards = document.querySelectorAll(".tool-ring-card");
+  if (!cards.length) return;
+
+  const circumference = 2 * Math.PI * 48; // r = 48 => ~301.59
+
+  const animateRing = (card) => {
+    const level = Number(card.dataset.level || 85);
+    const circle = card.querySelector(".ring-progress");
+    if (!circle) return;
+    const offset = circumference - (level / 100) * circumference;
+    circle.style.strokeDasharray = `${circumference}`;
+    circle.style.strokeDashoffset = `${offset}`;
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    cards.forEach(animateRing);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateRing(entry.target);
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+}
+
+/* ==========================================================================
+   12. Línea Decorativa SVG en Contacto (Inspirada en Imagen 5)
+   ========================================================================== */
+function initContactRibbon() {
+  const path = document.getElementById("contactRibbonPath");
+  if (!path) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    path.classList.add("is-drawn");
+    return;
+  }
 
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const el = entry.target;
-          const targetStr = el.getAttribute("data-target") || "0";
-          const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-          const target = parseFloat(targetStr);
-
-          if (isNaN(target)) return;
-
-          const duration = 1200; // ms
-          const frameRate = 30; // ms
-          const totalSteps = Math.round(duration / frameRate);
-          let currentStep = 0;
-
-          const timer = setInterval(() => {
-            currentStep++;
-            const progress = currentStep / totalSteps;
-            // Easing suave cubic-bezier hacia el final
-            const easeOut = 1 - Math.pow(1 - progress, 3);
-            const currentVal = target * easeOut;
-
-            if (currentStep >= totalSteps) {
-              el.textContent = decimals > 0 ? target.toFixed(decimals) : Math.round(target);
-              clearInterval(timer);
-            } else {
-              el.textContent = decimals > 0 ? currentVal.toFixed(decimals) : Math.round(currentVal);
-            }
-          }, frameRate);
-
-          obs.unobserve(el);
+          path.classList.add("is-drawn");
+          obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.2 }
+    { threshold: 0.15 }
   );
 
-  counters.forEach((c) => {
-    const decimals = parseInt(c.getAttribute("data-decimals") || "0", 10);
-    c.textContent = decimals > 0 ? (0).toFixed(decimals) : "0";
-    observer.observe(c);
+  observer.observe(path);
+}
+
+/* ==========================================================================
+   13. Botón Copiar Correo
+   ========================================================================== */
+function initCopyEmail() {
+  const btn = document.getElementById("copyEmailBtn");
+  const label = document.getElementById("copyEmailLabel");
+  if (!btn || !label) return;
+
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("tatanarias13@gmail.com");
+      label.textContent = "¡Copiado!";
+      setTimeout(() => {
+        label.textContent = "Copiar";
+      }, 2000);
+    } catch (e) {
+      label.textContent = "tatanarias13@gmail.com";
+    }
   });
 }
 
 /* ==========================================================================
-   7. Animaciones de Entrada con Scroll (Reveal)
+   14. Count-Up Numérico
    ========================================================================== */
-function initScrollAnimations() {
-  const reveals = document.querySelectorAll(".reveal");
-  if (!reveals.length) return;
+function initCountUp() {
+  const counters = document.querySelectorAll(".count-up");
+  if (!counters.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const observer = new IntersectionObserver(
-    (entries) => {
+    (entries, obs) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-        }
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target || "0");
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const start = performance.now();
+        const duration = 900;
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.3 }
   );
 
-  reveals.forEach((el) => observer.observe(el));
+  counters.forEach((c) => observer.observe(c));
 }
 
 /* ==========================================================================
-   8. Filtro Interactivo de Proyectos
+   15. Filtros de Proyectos Bento
    ========================================================================== */
 function initProjectFilter() {
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+  const buttons = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".bento-case-card");
+  if (!buttons.length || !cards.length) return;
 
-  if (!filterButtons.length || !projectCards.length) return;
-
-  filterButtons.forEach((btn) => {
+  buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
+      const filter = btn.dataset.filter || "all";
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
       });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
 
-      const filterValue = btn.getAttribute("data-filter");
-
-      projectCards.forEach((card) => {
-        const categories = card.getAttribute("data-category") || "";
-
-        if (filterValue === "all" || categories.includes(filterValue)) {
-          card.classList.remove("hidden");
-          card.style.opacity = "0";
-          card.style.transform = "translateY(12px)";
-          setTimeout(() => {
-            card.style.transition = "opacity 0.3s ease, transform 0.3s ease";
-            card.style.opacity = "1";
-            card.style.transform = "translateY(0)";
-          }, 30);
-        } else {
-          card.classList.add("hidden");
-        }
+      cards.forEach((card) => {
+        const cats = (card.dataset.category || "").split(" ");
+        const show = filter === "all" || cats.includes(filter);
+        card.classList.toggle("is-filtered-out", !show);
       });
     });
   });
 }
 
 /* ==========================================================================
-   9. Fallback visual para imágenes de proyectos
-   ========================================================================== */
-function initProjectImageFallbacks() {
-  const projectImages = document.querySelectorAll(".project-img");
-  projectImages.forEach((img) => {
-    // Si la imagen falla al cargar, agregar clase que la oculta y activa el fallback
-    img.addEventListener("error", () => {
-      img.classList.add("img-error");
-    });
-  });
-}
-
-/* ==========================================================================
-   10. Formulario de Contacto Funcional & Accesible
-   ========================================================================== */
-function initContactForm() {
-  const form = document.getElementById("contactForm");
-  const statusEl = document.getElementById("formStatus");
-  const submitBtn = document.getElementById("submitBtn");
-
-  if (!form || !statusEl) return;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const name = form.querySelector("#form-name")?.value.trim();
-    const email = form.querySelector("#form-email")?.value.trim();
-    const message = form.querySelector("#form-message")?.value.trim();
-
-    if (!name || !email || !message) {
-      showStatus("Por favor completa los campos requeridos.", "error");
-      return;
-    }
-
-    const originalBtn = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Enviando...</span>';
-    statusEl.style.display = "none";
-
-    try {
-      const formData = new FormData(form);
-      const res = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
-
-      if (res.ok) {
-        showStatus("¡Mensaje enviado con éxito! Erick te responderá pronto.", "success");
-        form.reset();
-      } else {
-        throw new Error("Error en servidor");
-      }
-    } catch {
-      showStatus(
-        "No se pudo enviar automáticamente. Por favor escríbeme directamente a tatanarias13@gmail.com o a WhatsApp.",
-        "error"
-      );
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtn;
-    }
-  });
-
-  function showStatus(msg, type) {
-    statusEl.textContent = msg;
-    statusEl.className = `form-status-message ${type}`;
-    statusEl.style.display = "block";
-  }
-}
-
-/* ==========================================================================
-   11. Botón Volver Arriba
-   ========================================================================== */
-function initBackToTop() {
-  const btn = document.getElementById("backToTop");
-  if (!btn) return;
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.scrollY > 350) {
-        btn.classList.add("visible");
-      } else {
-        btn.classList.remove("visible");
-      }
-    },
-    { passive: true }
-  );
-
-  btn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-/* ==========================================================================
-   12. Mini-Widget Sports Tech: Cronómetro Activo en Tiempo Real
+   16. Widgets Interactivos de Servicios (Reloj Futea, Ticker & Gráfica)
    ========================================================================== */
 function initMatchClock() {
   const clockEl = document.getElementById("matchClock");
-  if (!clockEl) return;
+  if (!clockEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Iniciar en 64 minutos 12 segundos (3852 segundos)
-  let totalSeconds = 64 * 60 + 12;
-
-  const updateClock = () => {
-    totalSeconds++;
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    clockEl.textContent = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
-  };
-
-  // Actualizar cada segundo
-  setInterval(updateClock, 1000);
+  let seconds = 64 * 60 + 12;
+  setInterval(() => {
+    seconds++;
+    if (seconds >= 90 * 60) seconds = 64 * 60;
+    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const s = String(seconds % 60).padStart(2, "0");
+    clockEl.textContent = `${m}:${s}`;
+  }, 1000);
 }
 
-/* ==========================================================================
-   13. Mini-Widget Analítica: Animación SVG al Entrar en Pantalla
-   ========================================================================== */
-function initChartAnimation() {
-  const chartPath = document.querySelector(".chart-line-anim");
-  const chartContainer = document.querySelector(".chart-container");
-  const chartWidget = document.querySelector(".widget-analytics");
+function initSportsMicroUpdates() {
+  const ticker = document.getElementById("tickerContent");
+  if (!ticker || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  if (!chartPath || !chartWidget) return;
+  const messages = [
+    "Jornada 7 • Min 64' • Marcador Futea Score",
+    "WebSocket Sync • Latencia Edge 32ms",
+    "Tabla de Posiciones • Actualizada en vivo"
+  ];
+  let idx = 0;
+
+  setInterval(() => {
+    idx = (idx + 1) % messages.length;
+    ticker.textContent = messages[idx];
+  }, 4200);
+}
+
+function initChartAnimation() {
+  const container = document.querySelector(".chart-container");
+  if (!container) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    container.classList.add("is-animated");
+    return;
+  }
 
   const observer = new IntersectionObserver(
-    (entries) => {
+    (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          chartPath.classList.add("animated");
-          chartContainer?.classList.add("active-chart");
-          observer.unobserve(entry.target);
+          container.classList.add("is-animated");
+          obs.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.25 }
   );
 
-  observer.observe(chartWidget);
+  observer.observe(container);
 }
 
 /* ==========================================================================
-   14. Micro-actualizaciones Dinámicas en Sports Tech
-   ========================================================================== */
-function initSportsMicroUpdates() {
-  const scoreboard = document.getElementById("scoreboardDisplay");
-  const tickerText = document.getElementById("tickerContent");
-  if (!scoreboard || !tickerText) return;
-
-  const events = [
-    "Jornada 7 • Min 64' • Marcador Futea Score",
-    "GOL Erick Arias • 64' • Asistencia Directa",
-    "Presión Alta LOC (68% Posesión en Vivo)",
-    "Tiro a puerta VIS • Min 65' • Parada Clave",
-  ];
-
-  let eventIndex = 0;
-  setInterval(() => {
-    eventIndex = (eventIndex + 1) % events.length;
-    scoreboard.classList.add("micro-update-flash");
-    setTimeout(() => scoreboard.classList.remove("micro-update-flash"), 600);
-
-    tickerText.style.opacity = "0";
-    setTimeout(() => {
-      tickerText.textContent = events[eventIndex];
-      tickerText.style.opacity = "1";
-    }, 250);
-  }, 4500);
-}
-
-/* ==========================================================================
-   15. Línea de Tiempo Progresiva en Experiencia (Scroll Driven)
+   17. Timeline Progresiva al Scroll
    ========================================================================== */
 function initTimelineProgress() {
   const timeline = document.getElementById("timelineContainer");
@@ -628,29 +809,16 @@ function initTimelineProgress() {
 
   const updateProgress = () => {
     const rect = timeline.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-
-    // Zona activa: desde que la parte superior de la timeline llega al 65% de la pantalla
-    const triggerPoint = windowHeight * 0.65;
-    const timelineTop = rect.top;
-    const timelineHeight = rect.height;
-
+    const triggerPoint = window.innerHeight * 0.65;
     let progress = 0;
-    if (timelineTop < triggerPoint) {
-      progress = (triggerPoint - timelineTop) / timelineHeight;
-      progress = Math.min(Math.max(progress, 0), 1);
+    if (rect.top < triggerPoint) {
+      progress = Math.min(Math.max((triggerPoint - rect.top) / rect.height, 0), 1);
     }
-
     progressLine.style.height = `${(progress * 100).toFixed(1)}%`;
 
-    // Iluminar nodos al alcanzarlos
     dots.forEach((dot) => {
       const dotRect = dot.getBoundingClientRect();
-      if (dotRect.top < triggerPoint + 10) {
-        dot.classList.add("active-node");
-      } else {
-        dot.classList.remove("active-node");
-      }
+      dot.classList.toggle("active-node", dotRect.top < triggerPoint + 10);
     });
   };
 
@@ -660,44 +828,67 @@ function initTimelineProgress() {
 }
 
 /* ==========================================================================
-   16. Sistema Dual de Tema (Modo Claro Ejecutivo y Modo Oscuro Carbón)
+   18. Formulario de Contacto (Formspree AJAX + Validación)
    ========================================================================== */
-function initThemeToggle() {
-  const toggleBtn = document.getElementById("themeToggleBtn");
-  const html = document.documentElement;
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+  const statusEl = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
 
-  // Sincronizar estado inicial de aria-label según el tema activo
-  const updateAriaLabel = (theme) => {
-    if (!toggleBtn) return;
-    if (theme === "dark") {
-      toggleBtn.setAttribute("aria-label", "Cambiar a modo claro");
-      toggleBtn.setAttribute("title", "Cambiar a modo claro");
-    } else {
-      toggleBtn.setAttribute("aria-label", "Cambiar a modo oscuro");
-      toggleBtn.setAttribute("title", "Cambiar a modo oscuro");
+  if (!form || !statusEl || !submitBtn) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusEl.className = "form-status-message";
+
+    if (!form.checkValidity()) {
+      statusEl.textContent = "Por favor completa todos los campos obligatorios con un correo válido.";
+      statusEl.classList.add("error");
+      return;
     }
-  };
 
-  const currentTheme = localStorage.getItem("theme") || "light";
-  if (currentTheme === "dark") {
-    html.setAttribute("data-theme", "dark");
-  } else {
-    html.removeAttribute("data-theme");
-  }
-  updateAriaLabel(currentTheme);
+    submitBtn.disabled = true;
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Enviando...</span>';
 
-  if (!toggleBtn) return;
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
 
-  toggleBtn.addEventListener("click", () => {
-    const isDark = html.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      html.removeAttribute("data-theme");
-      localStorage.setItem("theme", "light");
-      updateAriaLabel("light");
-    } else {
-      html.setAttribute("data-theme", "dark");
-      localStorage.setItem("theme", "dark");
-      updateAriaLabel("dark");
+      if (res.ok) {
+        statusEl.textContent = "¡Mensaje enviado! Te responderé muy pronto.";
+        statusEl.classList.add("success");
+        form.reset();
+      } else {
+        throw new Error("Form error");
+      }
+    } catch (err) {
+      statusEl.textContent = "Hubo un problema al enviar. Puedes escribirme directo por WhatsApp.";
+      statusEl.classList.add("error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHTML;
     }
   });
+}
+
+/* ==========================================================================
+   19. Botón Volver Arriba
+   ========================================================================== */
+function initBackToTop() {
+  const btn = document.getElementById("backToTop");
+  if (!btn) return;
+
+  const toggle = () => {
+    btn.classList.toggle("visible", window.scrollY > 420);
+  };
+
+  window.addEventListener("scroll", toggle, { passive: true });
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  toggle();
 }

@@ -3,59 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erick Arias | Full Stack Developer & Sports Tech Innovator</title>
-    <meta name="description" content="Portafolio de Erick Arias: Soluciones Tecnológicas para el Fútbol, Futea Score, Analítica de Datos & Growth Marketing y Desarrollo Full Stack.">
+    <meta name="color-scheme" content="dark light">
+    <title>Erick Arias | Portfolio 2027 — Full Stack, Sports Tech &amp; Data</title>
+    <meta name="description" content="Portafolio 2027 de Erick Arias: Fundador de Futea Sports Tech, Desarrollo Full Stack en tiempo real y Analítica de Datos &amp; Growth.">
     <meta name="author" content="Erick Arias">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Erick Arias | Full Stack Developer & Sports Tech Innovator">
-    <meta property="og:description" content="Soluciones para el Fútbol, Analítica de Datos y Desarrollo Web Full Stack.">
+    <meta property="og:title" content="Erick Arias | Portfolio 2027 — Sports Tech, Full Stack &amp; Data">
+    <meta property="og:description" content="Soluciones tecnológicas para el fútbol, desarrollo Full Stack y analítica de datos de alto impacto.">
     <meta property="og:image" content="EricArias.png">
     <meta property="og:type" content="website">
 
-    <!-- Fuentes y librerías -->
+    <!-- Precarga del recurso visual de la intro para apertura inmediata -->
+    <link rel="preload" as="image" href="assets/images/intro-hand.png">
+
+    <!-- Fuentes editoriales y técnicas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Inicialización inmediata de tema para evitar destello blanco (FOUC) -->
+    <!-- Prevención inmediata de destello de tema (FOUC): Dark Carbon 2027 por defecto -->
     <script>
         (function() {
             try {
-                if (localStorage.getItem('theme') === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'dark');
+                var saved = localStorage.getItem('theme-2027');
+                if (saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    var meta = document.querySelector('meta[name="color-scheme"]');
+                    if (meta) meta.setAttribute('content', 'light');
                 }
             } catch (e) {}
         })();
     </script>
 </head>
-<body>
-    <!-- Barra de Navegación Fija y Responsiva -->
-    <header>
+<body class="intro-active">
+    <!-- Capa ambiental: Cuadrícula arquitectónica 2027 reactiva al cursor -->
+    <div class="blueprint-grid-bg" aria-hidden="true">
+        <div class="grid-cursor-glow" id="gridCursorGlow"></div>
+    </div>
+
+    <!-- =========================================================================
+         INTRO CINEMÁTICA 3D: MANO + CARPETA QUE SE ABRE Y REVELA EL INICIO REAL
+         ========================================================================= -->
+    <div class="folder-intro" id="folderIntro" aria-label="Presentación de portafolio Erick Arias 2027">
+        <div class="intro-top-bar">
+            <div class="intro-nav-preview" aria-hidden="true">
+                <span class="intro-pill active">Inicio</span>
+                <span class="intro-pill">Servicios</span>
+                <span class="intro-pill">Stack</span>
+                <span class="intro-pill">Por Qué Yo</span>
+                <span class="intro-pill">Proyectos</span>
+                <span class="intro-pill">Contacto</span>
+            </div>
+            <button type="button" class="intro-skip-btn" id="skipIntroBtn">
+                Saltar <span class="arrow-diag" aria-hidden="true">↘</span>
+            </button>
+        </div>
+
+        <div class="folder-stage">
+            <div class="folder-3d-assembly" id="folderAssembly" role="button" tabindex="0" aria-label="Abrir carpeta del portafolio de Erick Arias">
+                <!-- Capa 1: Respaldo trasero de la carpeta con pestaña superior derecha -->
+                <div class="folder-back">
+                    <div class="folder-back-tab">
+                        <span class="folder-monogram">&lt;EA/&gt;</span>
+                    </div>
+                    <div class="folder-back-body">
+                        <span class="folder-back-arrow" aria-hidden="true">↘</span>
+                    </div>
+                </div>
+
+                <!-- Capa 2: Contenido real guardado dentro de la carpeta (emerge al abrirse) -->
+                <div class="folder-inner-stack">
+                    <div class="folder-ghost-sheet sheet-back" aria-hidden="true"></div>
+                    <div class="folder-real-sheet" id="folderRealSheet">
+                        <div class="sheet-top-bar">
+                            <span class="sheet-status"><span class="live-dot-orange"></span> DISPONIBLE · 2027</span>
+                            <span class="sheet-code">FUTEA / DATA / FULL STACK</span>
+                        </div>
+                        <div class="sheet-body">
+                            <p class="sheet-kicker">DOSSIER INTERACTIVO</p>
+                            <h2 class="sheet-name"><strong>Erick</strong> <span>Arias</span></h2>
+                            <p class="sheet-summary">
+                                Soluciones tecnológicas para el fútbol, desarrollo Full Stack en tiempo real y analítica de datos orientada a negocio.
+                            </p>
+                            <div class="sheet-pills">
+                                <span><i class="fas fa-bolt"></i> Futea Score &lt;40ms</span>
+                                <span><i class="fas fa-chart-line"></i> Growth &amp; Python</span>
+                                <span><i class="fas fa-layer-group"></i> Full Stack Web</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capa 3: Tapa frontal de la carpeta (bisagra 3D en la base) -->
+                <div class="folder-front" id="folderFront">
+                    <div class="folder-front-tab" aria-hidden="true"></div>
+                    <div class="folder-front-face">
+                        <div class="folder-sheen" aria-hidden="true"></div>
+                        <div class="folder-front-content">
+                            <p class="folder-roles">Full Stack Developer &nbsp;|&nbsp; Sports Tech &nbsp;|&nbsp; Data Analytics</p>
+                            <div class="folder-main-word">Portfolio</div>
+                        </div>
+                        <div class="folder-front-footer">
+                            <span class="folder-open-hint" id="folderOpenHint">
+                                <span class="hint-dot"></span> Abriendo expediente...
+                            </span>
+                            <span class="folder-year">2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capa 4: Mano fotorrealista sosteniendo la carpeta desde abajo-derecha -->
+                <div class="folder-hand-layer" id="folderHandLayer" aria-hidden="true">
+                    <img src="assets/images/intro-hand.png" alt="" class="folder-hand-img" width="900" height="900">
+                </div>
+            </div>
+        </div>
+
+        <div class="intro-bottom-bar">
+            <div class="intro-signature">
+                <strong>ERICK ARIAS</strong>
+                <span class="sig-divider">|</span>
+                <span>FUTEA SPORTS TECH</span>
+            </div>
+            <div class="intro-loader-readout">
+                <div class="intro-progress-track">
+                    <div class="intro-progress-fill" id="introProgressFill"></div>
+                </div>
+                <span class="intro-percent" id="introPercent">00%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         NAVBAR FLOTANTE 2027 (PÍLDORA ACTIVA METÁLICA + ⌘K + TEMA)
+         ========================================================================= -->
+    <header class="site-header">
         <nav class="navbar" id="navbar" aria-label="Navegación principal">
             <div class="nav-container">
                 <a href="#home" class="nav-logo" aria-label="Inicio Erick Arias">
-                    <span class="logo-code">&lt;</span><span class="logo-name">Erick Arias</span><span class="logo-code">/&gt;</span>
-                    <span class="logo-sub">Sports Tech</span>
+                    <span class="logo-mark">&lt;EA/&gt;</span>
+                    <span class="logo-text">
+                        <strong>Erick Arias</strong>
+                        <small>Sports Tech · 2027</small>
+                    </span>
                 </a>
 
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="#home" class="nav-link active">Inicio</a></li>
                     <li><a href="#solutions" class="nav-link">Servicios</a></li>
+                    <li><a href="#stack" class="nav-link">Stack &amp; IA</a></li>
+                    <li><a href="#why-me" class="nav-link">Por Qué Yo</a></li>
                     <li><a href="#projects" class="nav-link">Proyectos</a></li>
-                    <li><a href="#experience" class="nav-link">Experiencia</a></li>
-                    <li><a href="#contact" class="nav-link btn-nav-contact">Contacto</a></li>
+                    <li><a href="#contact" class="nav-link">Contacto</a></li>
                 </ul>
 
                 <div class="nav-controls">
-                    <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
-                        <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
-                        <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
+                    <button type="button" class="cmd-trigger-btn" id="cmdOpenBtn" aria-label="Abrir paleta de comandos (Ctrl+K)" title="Navegación rápida (Ctrl+K)">
+                        <i class="fas fa-terminal" aria-hidden="true"></i>
+                        <kbd>⌘K</kbd>
                     </button>
 
-                    <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navMenu">
+                    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar a modo claro" title="Cambiar tema claro/oscuro">
+                        <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
+                        <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navMenu">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -65,78 +181,128 @@
         </nav>
     </header>
 
-    <main>
-        <!-- 1. Inicio: Hero Section Modo Claro Ejecutivo (Tipografía gigante, limpio y grounded) -->
+    <main id="mainContent">
+        <!-- =====================================================================
+             1. INICIO: HERO 2027 (LO QUE HACE ERICK ARIAS)
+             ===================================================================== -->
         <section id="home" class="hero">
-            <div class="hero-container container">
+            <div class="container hero-container">
                 <div class="hero-content">
                     <div class="hero-text reveal">
-                        <div class="status-badge">
-                            <span class="status-dot"></span>
-                            <span>Disponible para proyectos, torneos &amp; consultoría</span>
+                        <div class="hero-meta-row">
+                            <div class="status-badge">
+                                <span class="status-dot"></span>
+                                <span>Disponible para proyectos, torneos &amp; consultoría</span>
+                            </div>
+                            <span class="edition-tag">EDITION 2027</span>
                         </div>
 
                         <h1 class="hero-title">
-                            Hola, soy <span class="hero-name-emerald">Erick Arias</span>
+                            <span class="title-light">Hola, soy</span>
+                            <span class="title-bold">Erick Arias<span class="accent-arrow-inline" aria-hidden="true">↘</span></span>
                         </h1>
-                        
-                        <!-- Subtítulo con Efecto Mecanografiado Dinámico (Typewriter) -->
+
                         <h2 class="hero-subtitle">
-                            Desarrollo <span id="typewriterText" class="typewriter-text"></span><span class="typewriter-cursor">|</span>
+                            Construyo <span id="typewriterText" class="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true">_</span>
                         </h2>
 
                         <p class="hero-description">
-                            Fundador de <strong>Futea Sports Tech</strong>, desarrollador Full Stack y analista de datos. 
-                            Transformo el deporte y los negocios mediante software en tiempo real, marcadores digitales y estrategias cuantitativas de alto impacto.
+                            Fundador de <strong>Futea Sports Tech</strong>, desarrollador Full Stack y analista de datos en Growth.
+                            Combino software en tiempo real, analítica cuantitativa e inteligencia artificial para transformar torneos deportivos y empresas en sistemas claros, rápidos y medibles.
                         </p>
 
-                        <div class="hero-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Cúcuta, Norte de Santander, Colombia</span>
+                        <!-- Pilares rápidos: Lo que hace Erick Arias en un vistazo -->
+                        <div class="hero-pillars">
+                            <div class="pillar-chip">
+                                <span class="pillar-index">01</span>
+                                <div>
+                                    <strong>Sports Tech</strong>
+                                    <small>Futea Score &amp; Torneos</small>
+                                </div>
+                            </div>
+                            <div class="pillar-chip">
+                                <span class="pillar-index">02</span>
+                                <div>
+                                    <strong>Analítica &amp; Growth</strong>
+                                    <small>Python, SQL &amp; KPIs</small>
+                                </div>
+                            </div>
+                            <div class="pillar-chip">
+                                <span class="pillar-index">03</span>
+                                <div>
+                                    <strong>Full Stack &amp; IA</strong>
+                                    <small>Webs &amp; APIs en vivo</small>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="hero-buttons">
-                            <a href="#solutions" class="btn btn-primary">
-                                <i class="fas fa-bolt"></i>
-                                Ver Qué Hago
+                            <a href="#projects" class="btn btn-primary">
+                                <span>Explorar Proyectos</span>
+                                <span class="btn-arrow" aria-hidden="true">↘</span>
                             </a>
                             <a href="#contact" class="btn btn-secondary">
-                                <i class="fas fa-envelope"></i>
-                                Hablemos
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>Hablemos</span>
                             </a>
+                            <button type="button" class="btn btn-ghost" id="replayIntroHeroBtn" title="Volver a ver apertura de carpeta 3D">
+                                <i class="fas fa-folder-open" aria-hidden="true"></i>
+                                <span>Ver Carpeta</span>
+                            </button>
                         </div>
 
-                        <!-- Redes Sociales Principales con Jerarquía Profesional: LinkedIn, GitHub y WhatsApp -->
                         <div class="hero-socials">
-                            <span class="hero-socials-label">Canales Directos:</span>
-                            <a href="https://www.linkedin.com/in/erick-arias-dev/" target="_blank" rel="noopener noreferrer" class="social-chip chip-linkedin priority-chip" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i> <span>LinkedIn</span>
-                            </a>
-                            <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="social-chip chip-github priority-chip" aria-label="GitHub">
-                                <i class="fab fa-github"></i> <span>GitHub</span>
-                            </a>
-                            <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="social-chip chip-whatsapp priority-chip" aria-label="WhatsApp">
-                                <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
-                            </a>
-                            <a href="https://www.instagram.com/tatanarias13" target="_blank" rel="noopener noreferrer" class="social-chip chip-instagram" aria-label="Instagram">
-                                <i class="fab fa-instagram"></i> <span>Instagram</span>
-                            </a>
+                            <span class="hero-socials-label"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Cúcuta, Colombia &bull; Canales:</span>
+                            <div class="hero-socials-links">
+                                <a href="https://www.linkedin.com/in/erick-arias-dev/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in" aria-hidden="true"></i> <span>LinkedIn</span>
+                                </a>
+                                <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span>
+                                </a>
+                                <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%202027%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="social-chip chip-accent" aria-label="WhatsApp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> <span>WhatsApp</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Silueta de la Persona en Formato Vertical Grounded (Gris suave y sombra base natural) -->
-                    <div class="hero-image-col reveal">
-                        <div class="hero-video-wrapper">
-                            <div class="hero-ground-shadow" aria-hidden="true"></div>
-                            <div class="hero-video-mask">
-                                <!-- Video fuente (reproduciendo en segundo plano para alimentar el canvas) -->
-                                <video id="profileMedia" class="hero-video-hidden" autoplay loop muted playsinline poster="EricArias.png" preload="auto">
-                                    <source src="avatar-green.mp4" type="video/mp4">
-                                    <source src="avatar-motion.mp4" type="video/mp4">
-                                </video>
-                                <!-- Canvas en tiempo real: renderiza la silueta recortada sin fondo verde -->
-                                <canvas id="chromaCanvas" class="hero-canvas" aria-label="Erick Arias en movimiento"></canvas>
-                                <img src="EricArias.png" alt="Erick Arias - Full Stack Developer & Sports Tech Innovator" class="hero-fallback-img" id="heroFallbackImg">
+                    <!-- Columna Visual 2027: Silueta en movimiento dentro de HUD Carbono -->
+                    <div class="hero-visual-col reveal">
+                        <div class="hero-hud-frame">
+                            <div class="hud-corner tl" aria-hidden="true"></div>
+                            <div class="hud-corner tr" aria-hidden="true"></div>
+                            <div class="hud-corner bl" aria-hidden="true"></div>
+                            <div class="hud-corner br" aria-hidden="true"></div>
+
+                            <div class="hud-top-telemetry">
+                                <span class="hud-tag"><span class="live-dot-orange"></span> LIVE PROFILE</span>
+                                <button type="button" class="hud-motion-btn" id="toggleAvatarBtn" aria-label="Pausar animación del avatar" title="Pausar/Reanudar movimiento">
+                                    <i class="fas fa-pause" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="hero-video-wrapper">
+                                <div class="hero-ambient-ring" aria-hidden="true"></div>
+                                <div class="hero-video-mask">
+                                    <video id="profileMedia" class="hero-video-hidden" autoplay loop muted playsinline poster="EricArias.png" preload="auto">
+                                        <source src="avatar-green.mp4" type="video/mp4">
+                                        <source src="avatar-motion.mp4" type="video/mp4">
+                                    </video>
+                                    <canvas id="chromaCanvas" class="hero-canvas" aria-label="Erick Arias en movimiento"></canvas>
+                                    <img src="EricArias.png" alt="Erick Arias - Full Stack Developer y fundador de Futea Sports Tech" class="hero-fallback-img" id="heroFallbackImg">
+                                </div>
+                            </div>
+
+                            <div class="hud-floating-cards">
+                                <div class="hud-stat-pill">
+                                    <span class="hud-stat-label">LATENCIA FUTEA</span>
+                                    <strong class="hud-stat-val">&lt;40ms</strong>
+                                </div>
+                                <div class="hud-stat-pill">
+                                    <span class="hud-stat-label">CRECIMIENTO DATA</span>
+                                    <strong class="hud-stat-val accent">+24.8%</strong>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -144,31 +310,36 @@
             </div>
         </section>
 
-        <!-- 2. Servicios: Bento Grid con Mini-UIs Animadas (Estilo Stripe / Vercel) -->
+        <!-- =====================================================================
+             2. SERVICIOS: BENTO GRID CON MINI-UIs INTERACTIVAS 2027
+             ===================================================================== -->
         <section id="solutions" class="solutions section-padding">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Servicios &amp; Valor Comercial</span>
-                    <h2 class="section-title">¿Cómo Puedo Ayudarte?</h2>
-                    <div class="section-line"></div>
+                <div class="section-header-editorial reveal">
+                    <span class="section-kicker">01 / SERVICIOS &amp; VALOR COMERCIAL</span>
+                    <div class="editorial-heading-row">
+                        <h2 class="editorial-title">
+                            <strong>¿Cómo Puedo</strong> <span>Ayudarte?</span>
+                        </h2>
+                        <span class="editorial-arrow" aria-hidden="true">↘</span>
+                    </div>
                     <p class="section-desc">
-                        Soluciones tecnológicas de alto impacto para competiciones, analítica empresarial y plataformas digitales.
+                        Soluciones claras y medibles para torneos deportivos, negocios basados en datos y marcas que quieren convertir visitas en clientes.
                     </p>
                 </div>
 
                 <div class="solutions-grid">
-                    <!-- Solución 1: Sports Tech con Mini-Widget de Marcador en Vivo -->
-                    <div class="solution-card spotlight-card reveal">
-                        <!-- Mini-UI: Marcador en Tiempo Real -->
+                    <!-- Tarjeta 1: Sports Tech -->
+                    <article class="solution-card spotlight-card reveal">
                         <div class="service-preview-widget widget-sports">
                             <div class="widget-header">
-                                <span class="widget-live-badge"><span class="live-dot"></span> EN VIVO</span>
+                                <span class="widget-live-badge"><span class="live-dot-orange"></span> EN VIVO</span>
                                 <span class="widget-clock" id="matchClock">64:12</span>
-                                <span class="widget-latency"><i class="fas fa-bolt"></i> &lt;<span class="count-up" data-target="40">40</span>ms</span>
+                                <span class="widget-latency"><i class="fas fa-bolt" aria-hidden="true"></i> &lt;<span class="count-up" data-target="40">40</span>ms</span>
                             </div>
                             <div class="scoreboard-display" id="scoreboardDisplay">
                                 <div class="team-block">
-                                    <span class="team-flag"><i class="fas fa-shield-alt"></i></span>
+                                    <span class="team-flag"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
                                     <span class="team-code">LOC</span>
                                 </div>
                                 <div class="score-number-block">
@@ -178,11 +349,12 @@
                                 </div>
                                 <div class="team-block">
                                     <span class="team-code">VIS</span>
-                                    <span class="team-flag visitor"><i class="fas fa-shield-alt"></i></span>
+                                    <span class="team-flag visitor"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
                                 </div>
                             </div>
                             <div class="widget-ticker" id="sportsLiveTicker">
-                                <i class="fas fa-futbol"></i> <span id="tickerContent">Jornada 7 &bull; Min 64' &bull; Marcador Futea Score</span>
+                                <i class="fas fa-futbol" aria-hidden="true"></i>
+                                <span id="tickerContent">Jornada 7 &bull; Min 64' &bull; Marcador Futea Score</span>
                             </div>
                         </div>
 
@@ -194,37 +366,34 @@
                             </p>
                             <div class="solution-footer">
                                 <a href="#contact" class="btn-solution">
-                                    Solicitar Demo Futea <i class="fas fa-arrow-right"></i>
+                                    <span>Solicitar Demo Futea</span>
+                                    <span class="arrow-diag" aria-hidden="true">↘</span>
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Solución 2: Analítica & Growth con Mini-Gráfica Animada en SVG -->
-                    <div class="solution-card spotlight-card reveal">
-                        <!-- Mini-UI: Gráfica de Datos y Tooltip Flotante -->
+                    <!-- Tarjeta 2: Analítica de Datos -->
+                    <article class="solution-card spotlight-card reveal">
                         <div class="service-preview-widget widget-analytics">
                             <div class="widget-header">
                                 <span class="widget-metric-title">Ventas vs Mes Anterior</span>
                                 <span class="widget-badge-positive">+<span class="count-up" data-target="24.8" data-decimals="1">24.8</span>%</span>
                             </div>
                             <div class="chart-container">
-                                <svg viewBox="0 0 280 90" class="mini-chart-svg" preserveAspectRatio="none">
+                                <svg viewBox="0 0 280 90" class="mini-chart-svg" preserveAspectRatio="none" aria-hidden="true">
                                     <defs>
-                                        <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#059669" stop-opacity="0.25"/>
-                                            <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+                                        <linearGradient id="chartGradient2027" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#F9572A" stop-opacity="0.32"/>
+                                            <stop offset="100%" stop-color="#F9572A" stop-opacity="0.0"/>
                                         </linearGradient>
                                     </defs>
-                                    <!-- Área sombreada -->
-                                    <path class="chart-area" d="M 0,75 Q 40,65 70,50 T 140,45 T 210,25 T 280,10 L 280,90 L 0,90 Z" fill="url(#chartGradient)"/>
-                                    <!-- Línea de trazado animada -->
-                                    <path class="chart-line-anim" d="M 0,75 Q 40,65 70,50 T 140,45 T 210,25 T 280,10" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Puntos destacados -->
-                                    <circle cx="70" cy="50" r="3.5" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
-                                    <circle cx="140" cy="45" r="3.5" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
-                                    <circle cx="210" cy="25" r="3.5" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
-                                    <circle cx="280" cy="10" r="4.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+                                    <path class="chart-area" d="M 0,75 Q 40,65 70,50 T 140,45 T 210,25 T 280,10 L 280,90 L 0,90 Z" fill="url(#chartGradient2027)"/>
+                                    <path class="chart-line-anim" d="M 0,75 Q 40,65 70,50 T 140,45 T 210,25 T 280,10" fill="none" stroke="#F9572A" stroke-width="2.5" stroke-linecap="round"/>
+                                    <circle cx="70" cy="50" r="3.5" fill="#111216" stroke="#E58E26" stroke-width="2"/>
+                                    <circle cx="140" cy="45" r="3.5" fill="#111216" stroke="#E58E26" stroke-width="2"/>
+                                    <circle cx="210" cy="25" r="3.5" fill="#111216" stroke="#F9572A" stroke-width="2"/>
+                                    <circle cx="280" cy="10" r="4.5" fill="#F9572A" stroke="#FFFFFF" stroke-width="2"/>
                                 </svg>
                                 <div class="chart-floating-tooltip">
                                     <span>Vs Mes Anterior</span>
@@ -246,24 +415,20 @@
                             </p>
                             <div class="solution-footer">
                                 <a href="#contact" class="btn-solution">
-                                    Cotizar Consultoría <i class="fas fa-arrow-right"></i>
+                                    <span>Cotizar Consultoría</span>
+                                    <span class="arrow-diag" aria-hidden="true">↘</span>
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Solución 3: Páginas Web con Mini-Mockup Interactivo de Conversión -->
-                    <div class="solution-card spotlight-card reveal">
-                        <!-- Mini-UI: Mini-Mockup Interactivo con Cursor y Conversión -->
+                    <!-- Tarjeta 3: Desarrollo Web -->
+                    <article class="solution-card spotlight-card reveal">
                         <div class="service-preview-widget widget-web-mockup">
                             <div class="web-mockup-browser">
-                                <div class="browser-dots">
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <div class="web-mockup-address">
-                                    <i class="fas fa-lock"></i> tu-negocio.com
-                                </div>
-                                <span class="web-mockup-badge"><i class="fas fa-bolt"></i> Rápida</span>
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="web-mockup-address"><i class="fas fa-lock" aria-hidden="true"></i> tu-negocio.com</div>
+                                <span class="web-mockup-badge"><i class="fas fa-bolt" aria-hidden="true"></i> 99/100</span>
                             </div>
                             <div class="web-mockup-canvas">
                                 <div class="mockup-hero">
@@ -272,19 +437,19 @@
                                         <div class="mockup-line subtitle"></div>
                                     </div>
                                     <div class="mockup-cta-btn" id="mockupCta">
-                                        <i class="fas fa-calendar-check"></i>
+                                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
                                         <span class="cta-label">Reservar Cita</span>
                                     </div>
-                                    <!-- Cursor animado SVG simulando interacción -->
                                     <div class="mockup-cursor" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                            <path d="M4 2L20 12L13 14.5L10 22L4 2Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                                            <path d="M4 2L20 12L13 14.5L10 22L4 2Z" fill="#F5F5F7" stroke="#070708" stroke-width="1.8" stroke-linejoin="round"/>
                                         </svg>
                                         <span class="cursor-ripple"></span>
                                     </div>
                                 </div>
                                 <div class="mockup-conversion-toast" id="conversionToast">
-                                    <i class="fas fa-check-circle"></i> <span>¡Nuevo Cliente Registrado!</span>
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <span>¡Nuevo Cliente Registrado!</span>
                                 </div>
                             </div>
                         </div>
@@ -297,240 +462,525 @@
                             </p>
                             <div class="solution-footer">
                                 <a href="#contact" class="btn-solution">
-                                    Iniciar Proyecto Web <i class="fas fa-arrow-right"></i>
+                                    <span>Iniciar Proyecto Web</span>
+                                    <span class="arrow-diag" aria-hidden="true">↘</span>
                                 </a>
                             </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. STACK TECNOLÓGICO & IA (ANILLOS EDITORIALES INSPIRADOS EN IMAGEN 2)
+             ===================================================================== -->
+        <section id="stack" class="stack-section section-padding">
+            <div class="container">
+                <div class="section-header-editorial reveal">
+                    <span class="section-kicker">02 / CAPACIDADES &amp; ECOSISTEMA</span>
+                    <div class="editorial-heading-row">
+                        <h2 class="editorial-title">
+                            <strong>Tech</strong> <span>Stack &amp; IA</span>
+                        </h2>
+                        <span class="editorial-arrow" aria-hidden="true">↘</span>
+                    </div>
+                    <p class="section-desc">
+                        Dominio técnico desde la arquitectura web en tiempo real hasta pipelines de analítica avanzada e integración de Inteligencia Artificial.
+                    </p>
+                </div>
+
+                <div class="tools-ring-grid" id="toolsRingGrid">
+                    <!-- 1. JS / Node.js -->
+                    <div class="tool-ring-card reveal" data-level="95">
+                        <div class="ring-visual">
+                            <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                <circle class="ring-track" cx="56" cy="56" r="48"/>
+                                <circle class="ring-progress" cx="56" cy="56" r="48"/>
+                            </svg>
+                            <div class="ring-inner">
+                                <span class="ring-monogram">JS</span>
+                            </div>
+                        </div>
+                        <span class="tool-name">JS / Node.js</span>
+                        <span class="tool-sub">Full Stack ES6+</span>
+                    </div>
+
+                    <!-- 2. WebSockets / Realtime -->
+                    <div class="tool-ring-card reveal" data-level="92">
+                        <div class="ring-visual">
+                            <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                <circle class="ring-track" cx="56" cy="56" r="48"/>
+                                <circle class="ring-progress" cx="56" cy="56" r="48"/>
+                            </svg>
+                            <div class="ring-inner">
+                                <i class="fas fa-broadcast-tower" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <span class="tool-name">WebSockets</span>
+                        <span class="tool-sub">Realtime &lt;40ms</span>
+                    </div>
+
+                    <!-- 3. Python / ML -->
+                    <div class="tool-ring-card reveal" data-level="90">
+                        <div class="ring-visual">
+                            <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                <circle class="ring-track" cx="56" cy="56" r="48"/>
+                                <circle class="ring-progress" cx="56" cy="56" r="48"/>
+                            </svg>
+                            <div class="ring-inner">
+                                <span class="ring-monogram">Py</span>
+                            </div>
+                        </div>
+                        <span class="tool-name">Python &amp; ML</span>
+                        <span class="tool-sub">Pandas · Sklearn</span>
+                    </div>
+
+                    <!-- 4. SQL & Big Data -->
+                    <div class="tool-ring-card reveal" data-level="88">
+                        <div class="ring-visual">
+                            <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                <circle class="ring-track" cx="56" cy="56" r="48"/>
+                                <circle class="ring-progress" cx="56" cy="56" r="48"/>
+                            </svg>
+                            <div class="ring-inner">
+                                <span class="ring-monogram">SQL</span>
+                            </div>
+                        </div>
+                        <span class="tool-name">SQL &amp; Datos</span>
+                        <span class="tool-sub">Modelado · BI</span>
+                    </div>
+
+                    <!-- 5. Cloudflare Edge -->
+                    <div class="tool-ring-card reveal" data-level="86">
+                        <div class="ring-visual">
+                            <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                <circle class="ring-track" cx="56" cy="56" r="48"/>
+                                <circle class="ring-progress" cx="56" cy="56" r="48"/>
+                            </svg>
+                            <div class="ring-inner">
+                                <i class="fas fa-cloud-bolt" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <span class="tool-name">Cloudflare</span>
+                        <span class="tool-sub">Workers · Edge</span>
+                    </div>
+
+                    <!-- 6. AI & Agents -->
+                    <div class="tool-ring-card reveal" data-level="91">
+                        <div class="ring-visual">
+                            <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                <circle class="ring-track" cx="56" cy="56" r="48"/>
+                                <circle class="ring-progress" cx="56" cy="56" r="48"/>
+                            </svg>
+                            <div class="ring-inner">
+                                <i class="fas fa-microchip" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <span class="tool-name">AI &amp; Agents</span>
+                        <span class="tool-sub">Automatización</span>
+                    </div>
+                </div>
+
+                <p class="stack-ai-note reveal">
+                    También integro herramientas y agentes de <strong>Inteligencia Artificial</strong> en arquitectura de software, automatización de analítica, diseño de interfaces y aceleración de productos digitales rumbo a 2027.
+                </p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. POR QUÉ YO & TRAYECTORIA (EDITORIAL LIMPIO INSPIRADO EN IMAGEN 3)
+             ===================================================================== -->
+        <section id="why-me" class="why-me-section section-padding">
+            <div class="container">
+                <div class="why-me-layout">
+                    <!-- Columna izquierda: Por Qué Yo (Tipografía pura sin ruido visual) -->
+                    <div class="why-me-col">
+                        <div class="section-header-editorial reveal">
+                            <span class="section-kicker">03 / VENTAJA COMPETITIVA</span>
+                            <div class="editorial-heading-row">
+                                <h2 class="editorial-title">
+                                    <strong>Por Qué</strong> <span>Yo</span>
+                                </h2>
+                                <span class="editorial-arrow" aria-hidden="true">↘</span>
+                            </div>
+                        </div>
+
+                        <div class="why-me-pillars">
+                            <div class="why-block reveal">
+                                <h3 class="why-block-title">Producto Propio en Producción</h3>
+                                <p>
+                                    No solo escribo código de laboratorio: fundé <strong>Futea Sports Tech</strong> y construí <strong>Futea Score</strong> para operar en torneos reales, bajo presión de transmisiones en vivo y usuarios exigentes.
+                                </p>
+                            </div>
+
+                            <div class="why-block reveal">
+                                <h3 class="why-block-title">Mentalidad Cuantitativa de Negocio</h3>
+                                <p>
+                                    No diseño páginas solo para que se vean bonitas; uno desarrollo con <strong>Growth Analytics</strong> (embudos, cohortes, CAC/LTV y ventas) para que cada decisión técnica mueva métricas reales.
+                                </p>
+                            </div>
+
+                            <div class="why-block reveal">
+                                <h3 class="why-block-title">Rigor Operativo de Misión Crítica</h3>
+                                <p>
+                                    Mi paso por la <strong>Industria de Hidrocarburos</strong> supervisando procesos, datos de campo y normas HSE forjó una disciplina de precisión, orden y cumplimiento que hoy aplico en cada entrega digital.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Línea de Tiempo de Experiencia Profesional -->
+                    <div class="experience-col" id="experience">
+                        <div class="exp-col-header reveal">
+                            <span class="section-kicker">TRAYECTORIA VERIFICABLE</span>
+                            <h3 class="exp-sub-title">Experiencia Profesional</h3>
+                        </div>
+
+                        <div class="timeline" id="timelineContainer">
+                            <div class="timeline-progress-line" id="timelineProgress"></div>
+
+                            <article class="timeline-item reveal">
+                                <div class="timeline-dot" data-node="1"></div>
+                                <div class="timeline-content spotlight-card">
+                                    <div class="timeline-header">
+                                        <h4>Creador de Soluciones en el Fútbol</h4>
+                                        <span class="timeline-badge current">2023 – Presente</span>
+                                    </div>
+                                    <p class="timeline-company">Futea Sports Tech (Ex Favela Films)</p>
+                                    <p class="timeline-text">
+                                        Software para fútbol competitivo y formativo, marcadores en tiempo real vía WebSockets (<strong>Futea Score</strong>), digitalización de torneos y producción multimedia.
+                                    </p>
+                                    <div class="timeline-tags">
+                                        <span>Sports Tech</span>
+                                        <span>WebSockets</span>
+                                        <span>Streaming</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item reveal">
+                                <div class="timeline-dot" data-node="2"></div>
+                                <div class="timeline-content spotlight-card">
+                                    <div class="timeline-header">
+                                        <h4>Analista de Datos en Growth Marketing</h4>
+                                        <span class="timeline-badge current">2022 – Presente</span>
+                                    </div>
+                                    <p class="timeline-company">Growth &amp; Estrategia Cuantitativa</p>
+                                    <p class="timeline-text">
+                                        Extracción y modelado en SQL y Python. Optimización de conversión, análisis de cohortes, CAC/LTV y tableros ejecutivos de KPIs para decisiones comerciales.
+                                    </p>
+                                    <div class="timeline-tags">
+                                        <span>Python</span>
+                                        <span>SQL</span>
+                                        <span>Cohortes</span>
+                                        <span>Power BI</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item reveal">
+                                <div class="timeline-dot" data-node="3"></div>
+                                <div class="timeline-content spotlight-card">
+                                    <div class="timeline-header">
+                                        <h4>Operaciones &amp; Control de Procesos</h4>
+                                        <span class="timeline-badge">Etapa Industrial</span>
+                                    </div>
+                                    <p class="timeline-company">Industria de Hidrocarburos (Petróleo &amp; Gas)</p>
+                                    <p class="timeline-text">
+                                        Supervisión operativa en campo, control de variables críticas, aseguramiento de calidad y cumplimiento estricto de seguridad industrial (HSE).
+                                    </p>
+                                    <div class="timeline-tags">
+                                        <span>Hidrocarburos</span>
+                                        <span>Variables Críticas</span>
+                                        <span>HSE</span>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Proyectos: Creaciones & Proyectos (Con Filtro, Fallback Visual Elegante y CTAs Claros) -->
+        <!-- =====================================================================
+             5. PROYECTOS: CASE STUDIES BENTO (INSPIRADO EN IMAGEN 4)
+             ===================================================================== -->
         <section id="projects" class="projects section-padding">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Portafolio</span>
-                    <h2 class="section-title">Creaciones &amp; Proyectos</h2>
-                    <div class="section-line"></div>
+                <div class="section-header-editorial reveal">
+                    <span class="section-kicker">04 / SUITE FUTEA &amp; DATA</span>
+                    <div class="editorial-heading-row">
+                        <h2 class="editorial-title">
+                            <strong>Proyectos</strong> <span>Destacados</span>
+                        </h2>
+                        <span class="editorial-arrow" aria-hidden="true">↘</span>
+                    </div>
                     <p class="section-desc">
-                        Soluciones en producción que respaldan mi experiencia técnica y comercial.
+                        Arquitectura real en producción y próximas demos interactivas de la Suite Futea 2027 (Tiempo Real, Big Data Deportivo y Gestión de Torneos).
                     </p>
                 </div>
 
                 <!-- Filtros Interactivos -->
-                <div class="project-filters reveal" role="tablist" aria-label="Filtro de proyectos">
-                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-                        <i class="fas fa-th-large"></i> Todos
-                    </button>
-                    <button class="filter-btn" data-filter="sports-tech" role="tab" aria-selected="false">
-                        <i class="fas fa-futbol"></i> Sports Tech
-                    </button>
-                    <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">
-                        <i class="fas fa-chart-bar"></i> Analítica &amp; Datos
-                    </button>
-                    <button class="filter-btn" data-filter="full-stack" role="tab" aria-selected="false">
-                        <i class="fas fa-code"></i> Full Stack
-                    </button>
+                <div class="project-filters reveal" role="tablist" aria-label="Filtrar proyectos por categoría">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="sports-tech" role="tab" aria-selected="false">Sports Tech</button>
+                    <button type="button" class="filter-btn" data-filter="data" role="tab" aria-selected="false">Data &amp; IA</button>
+                    <button type="button" class="filter-btn" data-filter="full-stack" role="tab" aria-selected="false">Full Stack</button>
                 </div>
 
-                <!-- Grid de Tarjetas de Proyectos con Browser Mockups SaaS y Texto Ultra-Conciso -->
-                <div class="projects-grid" id="projectsGrid">
-                    <!-- 1. Futea Sports Tech Platform -->
-                    <article class="project-card spotlight-card reveal" data-category="sports-tech full-stack">
-                        <div class="browser-mockup">
-                            <div class="browser-header">
-                                <div class="browser-dots">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                <!-- Grid de Case Studies Bento -->
+                <div class="bento-projects-grid" id="projectsGrid">
+                    <!-- Proyecto 1: Futea Score Live Sandbox -->
+                    <article class="bento-case-card spotlight-card reveal" data-category="sports-tech full-stack">
+                        <div class="bento-showcase-frame">
+                            <div class="bento-collage">
+                                <div class="collage-main">
+                                    <div class="mini-broadcast-bar">
+                                        <span class="bc-live"><span class="live-dot-orange"></span> LIVE</span>
+                                        <span class="bc-team">FUT</span>
+                                        <strong class="bc-score">3 — 1</strong>
+                                        <span class="bc-team">RIV</span>
+                                        <span class="bc-time">78:40</span>
+                                    </div>
+                                    <div class="collage-caption">Overlay Broadcast OBS · WebSockets &lt;40ms</div>
                                 </div>
-                                <div class="browser-address-bar">
-                                    <i class="fas fa-lock"></i> futea.app/platform
+                                <div class="collage-side-top">
+                                    <span class="collage-micro-label">SYNC MÓVIL ↔ TV</span>
+                                    <div class="collage-code-pill">SALA #FUT-27</div>
                                 </div>
-                            </div>
-                            <div class="project-image-wrapper">
-                                <div class="project-fallback-bg" aria-hidden="true">
-                                    <i class="fas fa-trophy"></i>
-                                </div>
-                                <img src="assets/images/futea-platform.svg" alt="Futea Sports Tech Platform" class="project-img" loading="lazy" onerror="this.classList.add('img-error');">
-                                <div class="project-badge status-prod">
-                                    <i class="fas fa-star"></i> Insignia
+                                <div class="collage-side-bottom">
+                                    <div class="collage-swatches" aria-hidden="true">
+                                        <span style="background:#F9572A"></span>
+                                        <span style="background:#E58E26"></span>
+                                        <span style="background:#15171C"></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="project-content">
-                            <div class="project-category-tag">Sports Tech &bull; Ecosistema Deportivo</div>
-                            <h3 class="project-title">Futea Sports Tech Platform</h3>
-                            <p class="project-description-short">
-                                Ecosistema digital para la cobertura, gestión en tiempo real y transmisión multimedia de torneos de fútbol base y profesional.
+
+                        <div class="bento-case-body">
+                            <div class="bento-case-top">
+                                <div class="case-industry-meta">
+                                    <span class="meta-bar" aria-hidden="true"></span>
+                                    <div>
+                                        <small>INDUSTRIA</small>
+                                        <span>Sports Tech &amp; Broadcast</span>
+                                    </div>
+                                </div>
+                                <span class="roadmap-pill live-next">Demo 1 · En Desarrollo</span>
+                            </div>
+
+                            <h3 class="case-title"><strong>Futea Score</strong> <span>Live Sandbox</span></h3>
+                            <p class="case-desc">
+                                Control de marcadores interactivos, cronómetros, tarjetas y overlays transparentes para transmisiones OBS con sincronización móvil-PC en tiempo real vía WebSockets.
                             </p>
-                            <div class="project-metrics">
-                                <span><i class="fas fa-video"></i> Streaming 4K</span>
-                                <span><i class="fas fa-trophy"></i> +<span class="count-up" data-target="15">15</span> Torneos</span>
-                            </div>
+
                             <div class="project-tech">
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">Node.js</span>
                                 <span class="tech-tag">WebSockets</span>
-                                <span class="tech-tag">APIs</span>
+                                <span class="tech-tag">Cloudflare Workers</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">OBS Overlay</span>
                             </div>
+
                             <div class="project-actions">
                                 <a href="#contact" class="btn-card-primary">
-                                    <i class="fas fa-bolt"></i> Ver Demo
+                                    <span>Solicitar Demo Privada</span> <span aria-hidden="true">↘</span>
                                 </a>
-                                <a href="https://github.com/ErickJarias/Portafolio_Erick" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" aria-label="Código en GitHub">
-                                    <i class="fab fa-github"></i> Código
+                                <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                 </a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 2. Futea Score -->
-                    <article class="project-card spotlight-card reveal" data-category="sports-tech full-stack">
-                        <div class="browser-mockup">
-                            <div class="browser-header">
-                                <div class="browser-dots">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                    <!-- Proyecto 2 (Roadmap #3): Sports Performance Lab -->
+                    <article class="bento-case-card spotlight-card reveal" data-category="data sports-tech">
+                        <div class="bento-showcase-frame">
+                            <div class="bento-collage collage-radar">
+                                <div class="collage-main">
+                                    <svg viewBox="0 0 180 120" class="mini-radar-svg" aria-hidden="true">
+                                        <polygon points="90,12 146,42 132,102 48,102 34,42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                                        <polygon points="90,32 126,52 117,90 63,90 54,52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                        <polygon points="90,20 138,48 122,94 60,84 44,46" fill="rgba(249,87,42,0.28)" stroke="#F9572A" stroke-width="2"/>
+                                        <polygon points="90,34 128,44 130,86 72,96 52,58" fill="rgba(229,142,38,0.18)" stroke="#E58E26" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    </svg>
+                                    <div class="collage-caption">Radar 1v1 &amp; Clustering K-Means (Python)</div>
                                 </div>
-                                <div class="browser-address-bar">
-                                    <i class="fas fa-lock"></i> futea.app/score-live
+                                <div class="collage-side-top">
+                                    <span class="collage-micro-label">CARGA ACWR</span>
+                                    <div class="collage-code-pill warm">RIESGO BAJO · 1.08</div>
                                 </div>
-                            </div>
-                            <div class="project-image-wrapper">
-                                <div class="project-fallback-bg" aria-hidden="true">
-                                    <i class="fas fa-broadcast-tower"></i>
-                                </div>
-                                <img src="assets/images/futea-score.svg" alt="Futea Score - Marcadores en tiempo real" class="project-img" loading="lazy" onerror="this.classList.add('img-error');">
-                                <div class="project-badge status-live">
-                                    <i class="fas fa-broadcast-tower"></i> Live Realtime
+                                <div class="collage-side-bottom">
+                                    <div class="collage-swatches" aria-hidden="true">
+                                        <span style="background:#E58E26"></span>
+                                        <span style="background:#F9572A"></span>
+                                        <span style="background:#1F232B"></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="project-content">
-                            <div class="project-category-tag">Sports Tech &bull; Software en Tiempo Real</div>
-                            <h3 class="project-title">Futea Score</h3>
-                            <p class="project-description-short">
-                                Software de marcadores interactivos, cronómetros y estadísticas en vivo con sincronización instantánea vía WebSockets.
-                            </p>
-                            <div class="project-metrics">
-                                <span><i class="fas fa-tachometer-alt"></i> &lt;<span class="count-up" data-target="40">40</span>ms Latencia</span>
-                                <span><i class="fas fa-sync-alt"></i> 100% WebSockets</span>
-                            </div>
-                            <div class="project-tech">
-                                <span class="tech-tag">WebSockets</span>
-                                <span class="tech-tag">Node.js</span>
-                                <span class="tech-tag">JavaScript ES6</span>
-                                <span class="tech-tag">CSS Grid</span>
-                            </div>
-                            <div class="project-actions">
-                                <a href="#contact" class="btn-card-primary">
-                                    <i class="fas fa-play-circle"></i> Ver Demo
-                                </a>
-                                <a href="https://github.com/ErickJarias/Portafolio_Erick" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" aria-label="Código en GitHub">
-                                    <i class="fab fa-github"></i> Código
-                                </a>
-                            </div>
-                        </div>
-                    </article>
 
-                    <!-- 3. Growth Marketing Analytics Dashboard -->
-                    <article class="project-card spotlight-card reveal" data-category="data">
-                        <div class="browser-mockup">
-                            <div class="browser-header">
-                                <div class="browser-dots">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                        <div class="bento-case-body">
+                            <div class="bento-case-top">
+                                <div class="case-industry-meta">
+                                    <span class="meta-bar" aria-hidden="true"></span>
+                                    <div>
+                                        <small>INDUSTRIA</small>
+                                        <span>Big Data &amp; Sports Science</span>
+                                    </div>
                                 </div>
-                                <div class="browser-address-bar">
-                                    <i class="fas fa-lock"></i> analytics.erickarias.dev/growth
-                                </div>
+                                <span class="roadmap-pill">Demo 3 · Roadmap 2027</span>
                             </div>
-                            <div class="project-image-wrapper">
-                                <div class="project-fallback-bg" aria-hidden="true">
-                                    <i class="fas fa-chart-line"></i>
-                                </div>
-                                <img src="assets/images/data-analytics.svg" alt="Dashboard de Growth Marketing" class="project-img" loading="lazy" onerror="this.classList.add('img-error');">
-                                <div class="project-badge status-case">
-                                    <i class="fas fa-chart-line"></i> Analítica
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-category-tag">Data Analytics &bull; Business Intelligence</div>
-                            <h3 class="project-title">Growth Marketing Analytics Dashboard</h3>
-                            <p class="project-description-short">
-                                Tablero de business intelligence y pipelines en Python para optimización de conversión, CAC y retención de cohortes.
+
+                            <h3 class="case-title"><strong>Sports Performance</strong> <span>Lab</span></h3>
+                            <p class="case-desc">
+                                Laboratorio táctico en Python y Scikit-learn para comparar jugadores con gráficos radar, agrupar perfiles mediante K-Means y monitorear fatiga física competitiva.
                             </p>
-                            <div class="project-metrics">
-                                <span><i class="fas fa-arrow-up"></i> +<span class="count-up" data-target="24.8" data-decimals="1">24.8</span>% Conversión</span>
-                                <span><i class="fas fa-database"></i> +<span class="count-up" data-target="180">180</span>K Eventos</span>
-                            </div>
+
                             <div class="project-tech">
                                 <span class="tech-tag">Python</span>
                                 <span class="tech-tag">Pandas</span>
-                                <span class="tech-tag">SQL</span>
-                                <span class="tech-tag">Power BI</span>
-                            </div>
-                            <div class="project-actions">
-                                <a href="#contact" class="btn-card-primary">
-                                    <i class="fas fa-chart-pie"></i> Caso de Estudio
-                                </a>
-                                <a href="https://github.com/ErickJarias/Portafolio_Erick" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" aria-label="Código en GitHub">
-                                    <i class="fab fa-github"></i> Código
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 4. Sports Performance Intelligence -->
-                    <article class="project-card spotlight-card reveal" data-category="data sports-tech">
-                        <div class="browser-mockup">
-                            <div class="browser-header">
-                                <div class="browser-dots">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                </div>
-                                <div class="browser-address-bar">
-                                    <i class="fas fa-lock"></i> sports-science.erickarias.dev/clustering
-                                </div>
-                            </div>
-                            <div class="project-image-wrapper">
-                                <div class="project-fallback-bg" aria-hidden="true">
-                                    <i class="fas fa-brain"></i>
-                                </div>
-                                <img src="assets/images/sports-analytics.svg" alt="Sports Performance Analytics" class="project-img" loading="lazy" onerror="this.classList.add('img-error');">
-                                <div class="project-badge status-ai">
-                                    <i class="fas fa-brain"></i> Big Data
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <div class="project-category-tag">Big Data &bull; Sports Science</div>
-                            <h3 class="project-title">Sports Performance Intelligence</h3>
-                            <p class="project-description-short">
-                                Modelo estadístico de rendimiento físico y clustering de atletas para prevención de fatiga en alta competencia.
-                            </p>
-                            <div class="project-metrics">
-                                <span><i class="fas fa-running"></i> Carga Física</span>
-                                <span><i class="fas fa-project-diagram"></i> Clustering K-Means</span>
-                            </div>
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">NumPy</span>
                                 <span class="tech-tag">Scikit-learn</span>
                                 <span class="tech-tag">Data Viz</span>
                             </div>
+
                             <div class="project-actions">
                                 <a href="#contact" class="btn-card-primary">
-                                    <i class="fas fa-microscope"></i> Ver Análisis
+                                    <span>Ver Caso Técnico</span> <span aria-hidden="true">↘</span>
                                 </a>
-                                <a href="https://github.com/ErickJarias/Portafolio_Erick" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" aria-label="Código en GitHub">
-                                    <i class="fab fa-github"></i> Código
+                                <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 3 (Roadmap #5): Futea League Engine -->
+                    <article class="bento-case-card spotlight-card reveal" data-category="sports-tech full-stack">
+                        <div class="bento-showcase-frame">
+                            <div class="bento-collage collage-bracket">
+                                <div class="collage-main">
+                                    <div class="mini-bracket-ui" aria-hidden="true">
+                                        <div class="bracket-col">
+                                            <div class="b-match"><span>ATL</span><strong>2</strong></div>
+                                            <div class="b-match"><span>DEP</span><strong>0</strong></div>
+                                        </div>
+                                        <div class="bracket-connector"></div>
+                                        <div class="bracket-col">
+                                            <div class="b-match winner"><span>FINAL · ATL</span><strong>🏆</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="collage-caption">Fixture Automático · Tablas · Link WhatsApp</div>
+                                </div>
+                                <div class="collage-side-top">
+                                    <span class="collage-micro-label">EDGE SQL D1</span>
+                                    <div class="collage-code-pill">4–16 EQUIPOS</div>
+                                </div>
+                                <div class="collage-side-bottom">
+                                    <div class="collage-swatches" aria-hidden="true">
+                                        <span style="background:#F9572A"></span>
+                                        <span style="background:#F5F5F7"></span>
+                                        <span style="background:#141519"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bento-case-body">
+                            <div class="bento-case-top">
+                                <div class="case-industry-meta">
+                                    <span class="meta-bar" aria-hidden="true"></span>
+                                    <div>
+                                        <small>INDUSTRIA</small>
+                                        <span>Micro-SaaS · Gestión de Torneos</span>
+                                    </div>
+                                </div>
+                                <span class="roadmap-pill">Demo 5 · Roadmap 2027</span>
+                            </div>
+
+                            <h3 class="case-title"><strong>Futea League</strong> <span>Engine</span></h3>
+                            <p class="case-desc">
+                                Motor instantáneo de torneos: genera calendarios Round-Robin, llaves eliminatorias, tablas de posiciones con desempate automático y enlace público compartible.
+                            </p>
+
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript ES6</span>
+                                <span class="tech-tag">Cloudflare D1</span>
+                                <span class="tech-tag">REST API</span>
+                                <span class="tech-tag">SQL</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="#contact" class="btn-card-primary">
+                                    <span>Solicitar Acceso</span> <span aria-hidden="true">↘</span>
+                                </a>
+                                <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 4: Growth Marketing Analytics Dashboard -->
+                    <article class="bento-case-card spotlight-card reveal" data-category="data">
+                        <div class="bento-showcase-frame">
+                            <div class="bento-collage collage-growth">
+                                <div class="collage-main">
+                                    <div class="mini-kpi-bars" aria-hidden="true">
+                                        <span style="height:36%"></span>
+                                        <span style="height:52%"></span>
+                                        <span style="height:48%"></span>
+                                        <span style="height:74%"></span>
+                                        <span style="height:68%"></span>
+                                        <span class="peak" style="height:96%"></span>
+                                    </div>
+                                    <div class="collage-caption">Pipeline SQL/Python · +180K Eventos Procesados</div>
+                                </div>
+                                <div class="collage-side-top">
+                                    <span class="collage-micro-label">CONVERSIÓN</span>
+                                    <div class="collage-code-pill warm">+24.8% ROI</div>
+                                </div>
+                                <div class="collage-side-bottom">
+                                    <div class="collage-swatches" aria-hidden="true">
+                                        <span style="background:#E58E26"></span>
+                                        <span style="background:#F9572A"></span>
+                                        <span style="background:#262830"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bento-case-body">
+                            <div class="bento-case-top">
+                                <div class="case-industry-meta">
+                                    <span class="meta-bar" aria-hidden="true"></span>
+                                    <div>
+                                        <small>INDUSTRIA</small>
+                                        <span>Growth &amp; Business Intelligence</span>
+                                    </div>
+                                </div>
+                                <span class="roadmap-pill">Caso de Estudio</span>
+                            </div>
+
+                            <h3 class="case-title"><strong>Growth Analytics</strong> <span>Dashboard</span></h3>
+                            <p class="case-desc">
+                                Tablero ejecutivo y pipelines en Python/SQL para medir retención por cohortes, optimizar CAC/LTV y detectar productos de mayor rentabilidad empresarial.
+                            </p>
+
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">SQL</span>
+                                <span class="tech-tag">Power BI</span>
+                                <span class="tech-tag">Growth KPIs</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="#contact" class="btn-card-primary">
+                                    <span>Consultar Solución</span> <span aria-hidden="true">↘</span>
+                                </a>
+                                <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                 </a>
                             </div>
                         </div>
@@ -539,165 +989,91 @@
             </div>
         </section>
 
-        <!-- 4. Experiencia: Experiencia Profesional (3 Etapas Claras) -->
-        <section id="experience" class="experience section-padding">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Trayectoria</span>
-                    <h2 class="section-title">Experiencia Profesional</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="timeline" id="timelineContainer">
-                    <div class="timeline-progress-line" id="timelineProgress"></div>
-                    <!-- 1. Sports Tech -->
-                    <div class="timeline-item reveal">
-                        <div class="timeline-dot dot-sports" data-node="1"></div>
-                        <div class="timeline-content spotlight-card">
-                            <div class="timeline-header">
-                                <h3>Creador de Soluciones Tecnológicas en el Fútbol</h3>
-                                <span class="timeline-badge current">2023 - Presente</span>
-                            </div>
-                            <h4 class="timeline-company"><i class="fas fa-trophy"></i> Futea Sports Tech (Ex Favela Films)</h4>
-                            <p>
-                                Desarrollo de software para el fútbol competitivo y formativo. Creador de <strong>Futea Score</strong> 
-                                (marcadores y estadísticas en vivo vía WebSockets), digitalización de torneos y producción de transmisiones multimedia.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>Fútbol Tech</span>
-                                <span>Futea Score</span>
-                                <span>WebSockets</span>
-                                <span>Streaming</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Analítica de Datos en Growth -->
-                    <div class="timeline-item reveal">
-                        <div class="timeline-dot dot-data" data-node="2"></div>
-                        <div class="timeline-content spotlight-card">
-                            <div class="timeline-header">
-                                <h3>Analista de Datos en Growth Marketing</h3>
-                                <span class="timeline-badge current">2022 - Presente</span>
-                            </div>
-                            <h4 class="timeline-company"><i class="fas fa-chart-line"></i> Growth &amp; Estrategia Cuantitativa</h4>
-                            <p>
-                                Modelado y extracción de datos en SQL y Python. Optimización de embudos de conversión, retención por cohortes, 
-                                análisis de CAC/LTV y tableros de control de KPIs para la toma de decisiones empresariales basadas en datos.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>Python</span>
-                                <span>SQL</span>
-                                <span>Growth Analytics</span>
-                                <span>Cohortes</span>
-                                <span>Dashboards</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. Industria de Hidrocarburos -->
-                    <div class="timeline-item reveal">
-                        <div class="timeline-dot dot-industry" data-node="3"></div>
-                        <div class="timeline-content spotlight-card">
-                            <div class="timeline-header">
-                                <h3>Operaciones &amp; Control Técnico de Procesos</h3>
-                                <span class="timeline-badge">Etapa Industrial</span>
-                            </div>
-                            <h4 class="timeline-company"><i class="fas fa-oil-well"></i> Industria de Hidrocarburos (Petróleo &amp; Gas)</h4>
-                            <p>
-                                Desempeño operativo en el sector hidrocarburos. Supervisión de procedimientos críticos, seguimiento de datos de campo, 
-                                aseguramiento de calidad y cumplimiento estricto de normas de seguridad industrial (HSE), forjando disciplina y rigor metódico.
-                            </p>
-                            <div class="timeline-tags">
-                                <span>Hidrocarburos</span>
-                                <span>Control de Procesos</span>
-                                <span>Variables Críticas</span>
-                                <span>Seguridad HSE</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Contacto: Iniciemos un Proyecto (Con Prioridad en LinkedIn, GitHub y WhatsApp) -->
+        <!-- =====================================================================
+             6. CONTACTO EDITORIAL: "CONSTRUYAMOS ALGO." (INSPIRADO EN IMAGEN 5)
+             ===================================================================== -->
         <section id="contact" class="contact section-padding">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Conversemos</span>
-                    <h2 class="section-title">Iniciemos un Proyecto</h2>
-                    <div class="section-line"></div>
-                </div>
+            <!-- Línea curva decorativa SVG animada al scroll (estilo Imagen 5) -->
+            <svg class="contact-ribbon-svg" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path id="contactRibbonPath" class="contact-ribbon-path"
+                      d="M -40,460 C 120,470 280,440 280,340 C 280,250 180,260 190,345 C 200,435 420,445 640,360 C 890,265 1140,145 1480,115"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
 
+            <div class="container contact-wrapper">
                 <div class="contact-grid">
-                    <!-- Canales Directos con Jerarquía Profesional -->
-                    <div class="contact-info-col reveal">
-                        <h3>Canales Directos</h3>
-                        <p>
-                            ¿Tienes una idea en tecnología deportiva, desarrollo web o análisis de datos? Conéctate directamente conmigo a través de mis canales principales:
+                    <!-- Columna Editorial Izquierda: Titular gigante + Canales limpios + Retrato B&N -->
+                    <div class="contact-editorial-col reveal">
+                        <span class="section-kicker">05 / CONVERSEMOS</span>
+                        <h2 class="contact-mega-title">
+                            Construyamos<br>Algo Grande.
+                        </h2>
+                        <p class="contact-lead">
+                            ¿Buscas digitalizar un torneo con Futea, entender los números de tu negocio o crear una plataforma web moderna? Escríbeme directo y lo hacemos realidad.
                         </p>
 
-                        <div class="contact-cards-list">
-                            <!-- 1. LinkedIn -->
-                            <a href="https://www.linkedin.com/in/erick-arias-dev/" target="_blank" rel="noopener noreferrer" class="contact-card-item card-priority">
-                                <div class="contact-card-icon card-icon-linkedin"><i class="fab fa-linkedin-in"></i></div>
-                                <div class="contact-card-details">
-                                    <span class="contact-card-title">LinkedIn Principal</span>
-                                    <span class="contact-card-val">in/erick-arias-dev</span>
-                                </div>
-                                <span class="contact-card-badge"><i class="fas fa-external-link-alt"></i></span>
-                            </a>
+                        <div class="contact-arrow-divider" aria-hidden="true">↘</div>
 
-                            <!-- 2. GitHub -->
-                            <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="contact-card-item card-priority">
-                                <div class="contact-card-icon card-icon-github"><i class="fab fa-github"></i></div>
-                                <div class="contact-card-details">
-                                    <span class="contact-card-title">GitHub Perfil</span>
-                                    <span class="contact-card-val">github.com/ErickJarias</span>
-                                </div>
-                                <span class="contact-card-badge"><i class="fas fa-external-link-alt"></i></span>
-                            </a>
-
-                            <!-- 3. WhatsApp Directo -->
-                            <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20una%20soluci%C3%B3n%20tecnol%C3%B3gica%20/%20Futea." target="_blank" rel="noopener noreferrer" class="contact-card-item card-priority">
-                                <div class="contact-card-icon card-icon-whatsapp"><i class="fab fa-whatsapp"></i></div>
-                                <div class="contact-card-details">
-                                    <span class="contact-card-title">WhatsApp Directo</span>
-                                    <span class="contact-card-val">+57 324 499 6830</span>
-                                </div>
-                                <span class="contact-card-badge status-online">En línea</span>
-                            </a>
-
-                            <!-- 4. Correo Electrónico -->
-                            <a href="mailto:tatanarias13@gmail.com" class="contact-card-item">
-                                <div class="contact-card-icon card-icon-email"><i class="fas fa-envelope"></i></div>
-                                <div class="contact-card-details">
-                                    <span class="contact-card-title">Correo Electrónico</span>
-                                    <span class="contact-card-val">tatanarias13@gmail.com</span>
-                                </div>
-                            </a>
-
-                            <!-- Canales Sociales Complementarios -->
-                            <div class="contact-secondary-socials">
-                                <span class="secondary-label">Otras redes:</span>
-                                <a href="https://www.instagram.com/tatanarias13" target="_blank" rel="noopener noreferrer" class="social-chip chip-instagram" aria-label="Instagram">
-                                    <i class="fab fa-instagram"></i> Instagram
+                        <div class="contact-direct-rows">
+                            <div class="contact-row">
+                                <a href="mailto:tatanarias13@gmail.com" class="contact-row-link">
+                                    <span class="contact-square-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                                    <span class="contact-row-text">tatanarias13@gmail.com</span>
                                 </a>
-                                <a href="https://www.facebook.com/tatanarias13" target="_blank" rel="noopener noreferrer" class="social-chip chip-facebook" aria-label="Facebook">
-                                    <i class="fab fa-facebook-f"></i> Facebook
-                                </a>
+                                <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copiar correo electrónico" title="Copiar correo">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                    <span id="copyEmailLabel">Copiar</span>
+                                </button>
+                            </div>
+
+                            <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%202027%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20una%20soluci%C3%B3n%20tecnol%C3%B3gica." target="_blank" rel="noopener noreferrer" class="contact-row contact-row-link">
+                                <span class="contact-square-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+                                <span class="contact-row-text">+57 324 499 6830</span>
+                                <span class="row-badge-online">En línea</span>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/erick-arias-dev/" target="_blank" rel="noopener noreferrer" class="contact-row contact-row-link">
+                                <span class="contact-square-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                                <span class="contact-row-text">linkedin.com/in/erick-arias-dev</span>
+                            </a>
+
+                            <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" class="contact-row contact-row-link">
+                                <span class="contact-square-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+                                <span class="contact-row-text">github.com/ErickJarias</span>
+                            </a>
+
+                            <a href="https://www.instagram.com/tatanarias13" target="_blank" rel="noopener noreferrer" class="contact-row contact-row-link">
+                                <span class="contact-square-icon"><i class="fab fa-instagram" aria-hidden="true"></i></span>
+                                <span class="contact-row-text">@tatanarias13</span>
+                            </a>
+                        </div>
+
+                        <!-- Retrato Editorial Monocromo (inspirado en Imagen 5) -->
+                        <div class="contact-portrait-card">
+                            <div class="portrait-frame">
+                                <img src="EricArias.png" alt="Retrato monocromo de Erick Arias" loading="lazy">
+                            </div>
+                            <div class="portrait-caption">
+                                <strong>Erick Arias</strong>
+                                <span>Founder · Futea Sports Tech</span>
+                                <small>Cúcuta, Colombia</small>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Formulario de Mensaje -->
+                    <!-- Columna Derecha: Formulario Directo -->
                     <div class="contact-form-col reveal">
                         <form class="contact-form" id="contactForm" method="POST" action="https://formspree.io/f/xbjnopzk" novalidate>
-                            <input type="hidden" name="_subject" value="Nuevo mensaje desde portafolio de Erick Arias">
+                            <div class="form-header-bar">
+                                <span class="form-kicker">BRIEF RÁPIDO</span>
+                                <span class="form-response-time"><span class="live-dot-orange"></span> Respuesta &lt;24h</span>
+                            </div>
+
+                            <input type="hidden" name="_subject" value="Nuevo mensaje desde Portafolio 2027 - Erick Arias">
 
                             <div class="form-group">
                                 <label for="form-name">Nombre Completo <span class="required-star">*</span></label>
-                                <input type="text" id="form-name" name="name" autocomplete="name" placeholder="Tu nombre" required>
+                                <input type="text" id="form-name" name="name" autocomplete="name" placeholder="Tu nombre o empresa" required>
                             </div>
 
                             <div class="form-group">
@@ -706,19 +1082,19 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="form-subject">Asunto <span class="required-star">*</span></label>
-                                <input type="text" id="form-subject" name="subject" placeholder="Ej. Solución Futea / Proyecto Web" required>
+                                <label for="form-subject">¿Qué quieres construir? <span class="required-star">*</span></label>
+                                <input type="text" id="form-subject" name="subject" placeholder="Ej. Demo Futea / Dashboard Ventas / Página Web" required>
                             </div>
 
                             <div class="form-group">
-                                <label for="form-message">Mensaje <span class="required-star">*</span></label>
-                                <textarea id="form-message" name="message" rows="4" placeholder="Cuéntame sobre tus requerimientos u objetivos..." required></textarea>
+                                <label for="form-message">Detalles del Proyecto <span class="required-star">*</span></label>
+                                <textarea id="form-message" name="message" rows="4" placeholder="Cuéntame brevemente tu objetivo, tiempos o idea..." required></textarea>
                             </div>
 
                             <div id="formStatus" class="form-status-message" aria-live="polite"></div>
 
                             <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-                                <i class="fas fa-paper-plane"></i>
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
                                 <span>Enviar Mensaje</span>
                             </button>
                         </form>
@@ -728,49 +1104,116 @@
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer Editorial Minimalista -->
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-left">
                 <div class="footer-brand">
-                    <span class="logo-code">&lt;</span><span class="logo-name">Erick Arias</span><span class="logo-code">/&gt;</span>
+                    <strong>ERICK ARIAS</strong>
+                    <span class="sig-divider">|</span>
+                    <span>PORTFOLIO 2027</span>
                 </div>
                 <p class="footer-tagline">
-                    Full Stack Developer &amp; Founder de Futea Sports Tech.
-                </p>
-                <p class="footer-domain">
-                    <i class="fas fa-globe"></i> <a href="https://portafolio-erick.parleycol.workers.dev" target="_blank" rel="noopener noreferrer">portafolio-erick.parleycol.workers.dev</a>
+                    Full Stack Developer &amp; Founder de Futea Sports Tech &bull; Cúcuta, Colombia.
                 </p>
             </div>
 
-            <div class="footer-social-col">
+            <div class="footer-right">
+                <button type="button" class="footer-replay-btn" id="replayIntroFooterBtn">
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i> Repetir intro carpeta 3D
+                </button>
                 <div class="footer-social-links">
-                    <a href="https://www.linkedin.com/in/erick-arias-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20una%20soluci%C3%B3n%20tecnol%C3%B3gica%20/%20Futea." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:tatanarias13@gmail.com" aria-label="Correo"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.instagram.com/tatanarias13" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/tatanarias13" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/in/erick-arias-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://github.com/ErickJarias" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/573244996830" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/tatanarias13" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/tatanarias13" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
-
         <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 Erick Arias. Todos los derechos reservados &bull; Cúcuta, Colombia.</p>
+            <div class="container footer-bottom-row">
+                <p>&copy; 2027 Erick Arias. Todos los derechos reservados.</p>
+                <p class="footer-shortcut-hint">Presiona <kbd>Ctrl</kbd> + <kbd>K</kbd> para navegación rápida</p>
             </div>
         </div>
     </footer>
 
-    <!-- BOTÓN FLOTANTE DIRECTO DE WHATSAPP CON PULSO -->
-    <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20una%20soluci%C3%B3n%20tecnol%C3%B3gica%20/%20Futea." target="_blank" rel="noopener noreferrer" class="whatsapp-floating" aria-label="Contactar por WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+    <!-- =========================================================================
+         PALETA DE COMANDOS NATIVA 2027 (<dialog> según Modern Web Guidance)
+         ========================================================================= -->
+    <dialog id="cmdPalette" class="cmd-dialog" closedby="any" aria-labelledby="cmdDialogTitle">
+        <div class="cmd-header">
+            <h1 id="cmdDialogTitle" class="sr-only">Paleta de Comandos de Navegación</h1>
+            <i class="fas fa-search cmd-search-icon" aria-hidden="true"></i>
+            <input type="search" id="cmdSearchInput" class="cmd-search-input" placeholder="Ir a sección, copiar correo, cambiar tema..." autocomplete="off" autofocus>
+            <form method="dialog">
+                <button type="submit" class="cmd-close-btn" aria-label="Cerrar paleta de comandos">ESC</button>
+            </form>
+        </div>
+        <div class="cmd-list" id="cmdList">
+            <button type="button" class="cmd-item" data-cmd="nav:#home" data-keywords="inicio home hero erick">
+                <i class="fas fa-house" aria-hidden="true"></i>
+                <span>Ir a Inicio</span>
+                <kbd>#home</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="nav:#solutions" data-keywords="servicios futea web datos">
+                <i class="fas fa-bolt" aria-hidden="true"></i>
+                <span>Ver Servicios</span>
+                <kbd>#solutions</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="nav:#stack" data-keywords="stack herramientas python sql ia">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span>Ver Tech Stack &amp; IA</span>
+                <kbd>#stack</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="nav:#why-me" data-keywords="por que yo experiencia hidrocarburos">
+                <i class="fas fa-compass" aria-hidden="true"></i>
+                <span>Por Qué Yo &amp; Experiencia</span>
+                <kbd>#why-me</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="nav:#projects" data-keywords="proyectos futea score league lab">
+                <i class="fas fa-folder-open" aria-hidden="true"></i>
+                <span>Explorar Proyectos</span>
+                <kbd>#projects</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="nav:#contact" data-keywords="contacto correo whatsapp mensaje">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span>Contacto Directo</span>
+                <kbd>#contact</kbd>
+            </button>
+            <div class="cmd-divider" role="separator"></div>
+            <button type="button" class="cmd-item" data-cmd="action:replay-intro" data-keywords="carpeta mano intro animacion 3d">
+                <i class="fas fa-clapperboard" aria-hidden="true"></i>
+                <span>Repetir Intro 3D (Mano + Carpeta)</span>
+                <kbd>3D</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="action:toggle-theme" data-keywords="tema oscuro claro dark light">
+                <i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+                <span>Alternar Tema Oscuro / Claro</span>
+                <kbd>THEME</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="action:copy-email" data-keywords="copiar email correo tatanarias">
+                <i class="far fa-copy" aria-hidden="true"></i>
+                <span>Copiar correo (tatanarias13@gmail.com)</span>
+                <kbd>COPY</kbd>
+            </button>
+            <button type="button" class="cmd-item" data-cmd="link:https://wa.me/573244996830" data-keywords="whatsapp chat telefono">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                <span>Abrir WhatsApp Directo</span>
+                <kbd>↗</kbd>
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Botón flotante de WhatsApp y Volver Arriba -->
+    <a href="https://wa.me/573244996830?text=Hola%20Erick,%20vi%20tu%20portafolio%202027%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="whatsapp-floating" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
         <span class="whatsapp-tooltip">¿Hablamos de tu proyecto?</span>
     </a>
 
-    <!-- Botón Volver Arriba -->
-    <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
-        <i class="fas fa-arrow-up"></i>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="script.js"></script>
