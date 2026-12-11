@@ -84,7 +84,10 @@ export function SectionHeader({ eyebrow, title, lead, headingId }) {
   return `
     <header class="section-header">
       <span class="section-header__eyebrow">${escapeHtml(eyebrow)}</span>
-      <h2 id="${escapeHtml(headingId)}" class="section-header__title">${escapeHtml(title)}</h2>
+      <div class="section-header__title-row">
+        <h2 id="${escapeHtml(headingId)}" class="section-header__title">${escapeHtml(title)}</h2>
+        <span class="section-header__arrow" aria-hidden="true">${icons.arrowDownRight}</span>
+      </div>
       ${lead ? `<p class="section-header__lead">${escapeHtml(lead)}</p>` : ""}
     </header>
   `;
