@@ -1,0 +1,106 @@
+/* ==========================================================================
+   TEMAS — MODO OSCURO PRINCIPAL + MODO CLARO COMPLETO
+   Respeta la preferencia del sistema cuando no existe selección guardada,
+   y permite anulación persistente mediante [data-theme="dark" | "light"].
+   Contraste verificado WCAG AA en ambos modos.
+   ========================================================================== */
+
+/* Modo Oscuro (experiencia visual principal por defecto) */
+:root,
+:root[data-theme="dark"] {
+  --surface-page: var(--palette-black);
+  --surface-subtle: #0b0b0b;
+  --surface-card: var(--palette-carbon);
+  --surface-elevated: var(--palette-graphite);
+  --surface-header: rgba(5, 5, 5, 0.88);
+  --surface-inverse: var(--palette-white);
+
+  --ink-primary: var(--palette-white);
+  --ink-secondary: var(--palette-silver);
+  --ink-muted: #8a8a8a; /* Contraste >= 5.7:1 sobre #050505 y >= 5.2:1 sobre #111111 */
+  --ink-inverse: var(--palette-black);
+
+  /* Champagne Gold usado estrictamente como acento (nunca fondo dominante) */
+  --accent: var(--palette-gold);
+  --accent-ink: #cfb374; /* Contraste >= 9.6:1 sobre #050505 y >= 8.8:1 sobre #111111 */
+  --accent-soft: rgba(185, 154, 88, 0.12);
+  --accent-border: rgba(185, 154, 88, 0.42);
+
+  --border-hairline: #242424;
+  --border-default: var(--palette-gray-dark);
+  --border-strong: #4d4d4d;
+
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --curve-line: rgba(255, 255, 255, 0.14);
+  --elevation-sm: 0 8px 24px -16px rgba(0, 0, 0, 0.72);
+  --elevation-md: 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+
+  --status-error: #e57373;
+  --status-info: var(--accent-ink);
+}
+
+/* Preferencia del sistema en modo claro cuando no hay selección manual */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --surface-page: var(--palette-off-white);
+    --surface-subtle: #ededed;
+    --surface-card: var(--palette-white);
+    --surface-elevated: #fafafa;
+    --surface-header: rgba(245, 245, 245, 0.9);
+    --surface-inverse: var(--palette-black);
+
+    --ink-primary: var(--palette-black);
+    --ink-secondary: var(--palette-gray-dark);
+    --ink-muted: #595959; /* Contraste >= 6.4:1 sobre #F5F5F5 y >= 7.0:1 sobre #FFFFFF */
+    --ink-inverse: var(--palette-white);
+
+    --accent: var(--palette-gold);
+    --accent-ink: #7d6329; /* Contraste >= 5.1:1 sobre #FFFFFF y >= 4.7:1 sobre #F5F5F5 (WCAG AA) */
+    --accent-soft: rgba(185, 154, 88, 0.14);
+    --accent-border: rgba(142, 115, 57, 0.42);
+
+    --border-hairline: var(--palette-gray-light);
+    --border-default: #d4d4d4;
+    --border-strong: #a3a3a3;
+
+    --grid-line: rgba(5, 5, 5, 0.04);
+    --curve-line: rgba(5, 5, 5, 0.12);
+    --elevation-sm: 0 8px 24px -18px rgba(5, 5, 5, 0.12);
+    --elevation-md: 0 18px 40px -24px rgba(5, 5, 5, 0.16);
+
+    --status-error: #b91c1c;
+    --status-info: var(--accent-ink);
+  }
+}
+
+/* Selección manual explícita de modo claro */
+:root[data-theme="light"] {
+  --surface-page: var(--palette-off-white);
+  --surface-subtle: #ededed;
+  --surface-card: var(--palette-white);
+  --surface-elevated: #fafafa;
+  --surface-header: rgba(245, 245, 245, 0.9);
+  --surface-inverse: var(--palette-black);
+
+  --ink-primary: var(--palette-black);
+  --ink-secondary: var(--palette-gray-dark);
+  --ink-muted: #595959;
+  --ink-inverse: var(--palette-white);
+
+  --accent: var(--palette-gold);
+  --accent-ink: #7d6329;
+  --accent-soft: rgba(185, 154, 88, 0.14);
+  --accent-border: rgba(142, 115, 57, 0.42);
+
+  --border-hairline: var(--palette-gray-light);
+  --border-default: #d4d4d4;
+  --border-strong: #a3a3a3;
+
+  --grid-line: rgba(5, 5, 5, 0.04);
+  --curve-line: rgba(5, 5, 5, 0.12);
+  --elevation-sm: 0 8px 24px -18px rgba(5, 5, 5, 0.12);
+  --elevation-md: 0 18px 40px -24px rgba(5, 5, 5, 0.16);
+
+  --status-error: #b91c1c;
+  --status-info: var(--accent-ink);
+}

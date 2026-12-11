@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem("ea-color-scheme");
+        if(t === "dark" || t === "light"){
+          document.documentElement.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if(m) m.setAttribute("content", t);
+        }
+      }catch(e){}
+    })();
+  </script>
+  <title>404 — Página no encontrada | Erick Arias</title>
+  <meta name="description" content="La página solicitada no existe en este portafolio.">
+  <meta name="author" content="Erick Arias">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://portafolio-erick.parleycol.workers.dev/404.html">
+  <link rel="alternate" hreflang="es" href="https://portafolio-erick.parleycol.workers.dev/404.html">
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="404 — Página no encontrada | Erick Arias">
+  <meta property="og:description" content="La página solicitada no existe en este portafolio.">
+  <meta property="og:url" content="https://portafolio-erick.parleycol.workers.dev/404.html">
+  <meta property="og:image" content="https://portafolio-erick.parleycol.workers.dev/EricArias.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="404 — Página no encontrada | Erick Arias">
+  <meta name="twitter:description" content="La página solicitada no existe en este portafolio.">
+  <meta name="twitter:image" content="https://portafolio-erick.parleycol.workers.dev/EricArias.png">
+
+  <!-- Tipografía Oficial: Satoshi (400, 500, 700, 900) y Oswald (500-700) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Sistema de Diseño Modular -->
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/themes.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+
+
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+  <div class="editorial-grid-layer" aria-hidden="true"></div>
+  
+    <header class="site-header">
+      <div class="container nav-bar">
+        
+    <a href="/" class="personal-logo" aria-label="Inicio — Erick Arias">
+      <span class="personal-logo__mark">
+    <svg width="24" height="24" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+      <path d="M9 5L3 12L9 19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 7H20M14 12H19M14 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22.5 17L26 7L29.5 17M23.8 14H28.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32.5 5L29.5 19" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M34 5L39 12L34 19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+      <span class="personal-logo__text">
+        <span class="personal-logo__name">Erick Arias</span>
+        <span class="personal-logo__role">Data · Software &amp; Automation</span>
+      </span>
+    </a>
+  
+        <nav aria-label="Navegación principal">
+          <ul id="primaryNavList" class="nav-list"><li><a class="nav-link" href="/">Inicio</a></li><li><a class="nav-link" href="/#especialidades">Especialidades</a></li><li><a class="nav-link" href="/#proyectos">Proyectos</a></li><li><a class="nav-link" href="/#visualizacion">Datos</a></li><li><a class="nav-link" href="/#perfil">Perfil</a></li><li><a class="nav-link" href="/#contacto">Contacto</a></li></ul>
+        </nav>
+        <div class="nav-actions">
+          
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">
+      <span class="theme-toggle__icon--sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      <span class="theme-toggle__icon--moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      <span class="theme-toggle__label">Claro</span>
+    </button>
+  
+          <button type="button" id="navToggle" class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primaryNavList">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  
+  <main id="contenido-principal">
+
+    <section class="section section--flush-top error-404" aria-labelledby="error-404-heading">
+      <div class="container">
+        <span class="error-404__code numeric">404</span>
+        <h1 id="error-404-heading" class="section-header__title" style="margin:16px 0 12px;">Página no encontrada</h1>
+        <p class="section-header__lead" style="margin-bottom:28px;">
+          La ruta solicitada no existe o fue reubicada. Puedes volver a la portada o consultar el caso de estudio de FÚTEA.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/"><span>Volver al inicio</span></a>
+          <a class="btn btn--secondary" href="/proyectos/futea/"><span>Ver caso FÚTEA</span></a>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+  
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          
+    <a href="/" class="personal-logo" aria-label="Inicio — Erick Arias">
+      <span class="personal-logo__mark">
+    <svg width="24" height="24" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+      <path d="M9 5L3 12L9 19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 7H20M14 12H19M14 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22.5 17L26 7L29.5 17M23.8 14H28.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32.5 5L29.5 19" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M34 5L39 12L34 19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+      <span class="personal-logo__text">
+        <span class="personal-logo__name">Erick Arias</span>
+        <span class="personal-logo__role">Data · Software &amp; Automation</span>
+      </span>
+    </a>
+  
+          <nav class="footer-nav" aria-label="Navegación de pie de página">
+            <a href="/">Inicio</a>
+            <a href="/#especialidades">Especialidades</a>
+            <a href="/#proyectos">Proyectos</a>
+            <a href="/proyectos/futea/">Caso FÚTEA</a>
+            <a href="/#perfil">Perfil</a>
+            <a href="/#contacto">Contacto</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span class="numeric">2026</span> Erick Arias. Marca personal independiente.</span>
+          <span>Cúcuta, Colombia · Optimizado para Cloudflare Pages</span>
+        </div>
+      </div>
+    </footer>
+  
+  <script src="/src/js/theme.js" defer></script>
+  <script src="/src/js/nav.js" defer></script>
+</body>
+</html>
